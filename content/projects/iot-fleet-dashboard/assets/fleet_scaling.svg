@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="384" viewBox="0 0 900 384" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="900" height="384" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#191919">Fleet scaling</text>
+<text x="20" y="48" font-size="12" fill="#666666">Measured on Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cores, 2026-12-06</text>
+<text x="72" y="80" font-size="13" font-weight="600" fill="#191919">Telemetry ingested</text>
+<line x1="72" x2="354" y1="318.0" y2="318.0" stroke="#e6e6e6"/>
+<text x="64" y="322.0" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="72" x2="354" y1="302.6" y2="302.6" stroke="#e6e6e6"/>
+<text x="64" y="306.6" font-size="11" fill="#666666" text-anchor="end">2</text>
+<line x1="72" x2="354" y1="282.4" y2="282.4" stroke="#e6e6e6"/>
+<text x="64" y="286.4" font-size="11" fill="#666666" text-anchor="end">5</text>
+<line x1="72" x2="354" y1="267.0" y2="267.0" stroke="#e6e6e6"/>
+<text x="64" y="271.0" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="72" x2="354" y1="251.6" y2="251.6" stroke="#e6e6e6"/>
+<text x="64" y="255.6" font-size="11" fill="#666666" text-anchor="end">20</text>
+<line x1="72" x2="354" y1="231.4" y2="231.4" stroke="#e6e6e6"/>
+<text x="64" y="235.4" font-size="11" fill="#666666" text-anchor="end">50</text>
+<line x1="72" x2="354" y1="216.0" y2="216.0" stroke="#e6e6e6"/>
+<text x="64" y="220.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="72" x2="354" y1="200.6" y2="200.6" stroke="#e6e6e6"/>
+<text x="64" y="204.6" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="72" x2="354" y1="180.4" y2="180.4" stroke="#e6e6e6"/>
+<text x="64" y="184.4" font-size="11" fill="#666666" text-anchor="end">500</text>
+<line x1="72" x2="354" y1="165.0" y2="165.0" stroke="#e6e6e6"/>
+<text x="64" y="169.0" font-size="11" fill="#666666" text-anchor="end">1k</text>
+<line x1="72" x2="354" y1="149.6" y2="149.6" stroke="#e6e6e6"/>
+<text x="64" y="153.6" font-size="11" fill="#666666" text-anchor="end">2k</text>
+<line x1="72" x2="354" y1="129.4" y2="129.4" stroke="#e6e6e6"/>
+<text x="64" y="133.4" font-size="11" fill="#666666" text-anchor="end">5k</text>
+<line x1="72" x2="354" y1="114.0" y2="114.0" stroke="#e6e6e6"/>
+<text x="64" y="118.0" font-size="11" fill="#666666" text-anchor="end">10k</text>
+<text transform="translate(24,216.0) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">messages per second</text>
+<text x="213.0" y="356" font-size="12" fill="#666666" text-anchor="middle">simulated nodes (1 message per second each)</text>
+<line x1="72" x2="354" y1="318" y2="318" stroke="#bdbdbd"/>
+<text x="72.0" y="336" font-size="11" fill="#666666" text-anchor="middle">10</text>
+<text x="114.4" y="336" font-size="11" fill="#666666" text-anchor="middle">20</text>
+<text x="170.6" y="336" font-size="11" fill="#666666" text-anchor="middle">50</text>
+<text x="213.0" y="336" font-size="11" fill="#666666" text-anchor="middle">100</text>
+<text x="255.4" y="336" font-size="11" fill="#666666" text-anchor="middle">200</text>
+<text x="311.6" y="336" font-size="11" fill="#666666" text-anchor="middle">500</text>
+<text x="354.0" y="336" font-size="11" fill="#666666" text-anchor="middle">1k</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="72.0,267.2 170.6,231.6 213.0,216.3 269.1,195.9 311.6,180.6 354.0,165.1"/>
+<circle cx="72.0" cy="267.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="170.6" cy="231.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="213.0" cy="216.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="269.1" cy="195.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="311.6" cy="180.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="354.0" cy="165.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="72.0,267.2 170.6,231.6 213.0,216.2 269.1,196.0 311.6,180.7 354.0,165.2"/>
+<circle cx="72.0" cy="267.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="170.6" cy="231.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="213.0" cy="216.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="269.1" cy="196.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="311.6" cy="180.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="354.0" cy="165.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<text x="362" y="169.1" font-size="11" fill="#191919">our broker</text>
+<text x="362" y="183.1" font-size="11" fill="#191919">Mosquitto</text>
+<rect x="72" y="91" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="86" y="100" font-size="11" fill="#191919">our broker</text>
+<rect x="159.0" y="91" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="173.0" y="100" font-size="11" fill="#191919">Mosquitto</text>
+<text x="512" y="80" font-size="13" font-weight="600" fill="#191919">CPU use</text>
+<line x1="512" x2="794" y1="318.0" y2="318.0" stroke="#e6e6e6"/>
+<text x="504" y="322.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="512" x2="794" y1="250.0" y2="250.0" stroke="#e6e6e6"/>
+<text x="504" y="254.0" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="512" x2="794" y1="182.0" y2="182.0" stroke="#e6e6e6"/>
+<text x="504" y="186.0" font-size="11" fill="#666666" text-anchor="end">2</text>
+<line x1="512" x2="794" y1="114.0" y2="114.0" stroke="#e6e6e6"/>
+<text x="504" y="118.0" font-size="11" fill="#666666" text-anchor="end">3</text>
+<text transform="translate(464,216.0) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">percent of one core</text>
+<text x="653.0" y="356" font-size="12" fill="#666666" text-anchor="middle">simulated nodes</text>
+<line x1="512" x2="794" y1="318" y2="318" stroke="#bdbdbd"/>
+<text x="512.0" y="336" font-size="11" fill="#666666" text-anchor="middle">10</text>
+<text x="554.4" y="336" font-size="11" fill="#666666" text-anchor="middle">20</text>
+<text x="610.6" y="336" font-size="11" fill="#666666" text-anchor="middle">50</text>
+<text x="653.0" y="336" font-size="11" fill="#666666" text-anchor="middle">100</text>
+<text x="695.4" y="336" font-size="11" fill="#666666" text-anchor="middle">200</text>
+<text x="751.6" y="336" font-size="11" fill="#666666" text-anchor="middle">500</text>
+<text x="794.0" y="336" font-size="11" fill="#666666" text-anchor="middle">1k</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="512.0,304.4 610.6,270.4 653.0,243.2 709.1,236.4 751.6,202.4 794.0,127.6"/>
+<circle cx="512.0" cy="304.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="610.6" cy="270.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="653.0" cy="243.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="709.1" cy="236.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="751.6" cy="202.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<circle cx="794.0" cy="127.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>our broker</title></circle>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="512.0,318.0 610.6,297.6 653.0,297.6 709.1,284.0 751.6,277.2 794.0,236.4"/>
+<circle cx="512.0" cy="318.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="610.6" cy="297.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="653.0" cy="297.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="709.1" cy="284.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="751.6" cy="277.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<circle cx="794.0" cy="236.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Mosquitto</title></circle>
+<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="512.0,290.8 610.6,243.2 653.0,222.8 709.1,222.8 751.6,168.4 794.0,100.4"/>
+<circle cx="512.0" cy="290.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>backend</title></circle>
+<circle cx="610.6" cy="243.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>backend</title></circle>
+<circle cx="653.0" cy="222.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>backend</title></circle>
+<circle cx="709.1" cy="222.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>backend</title></circle>
+<circle cx="751.6" cy="168.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>backend</title></circle>
+<circle cx="794.0" cy="100.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>backend</title></circle>
+<text x="802" y="104.4" font-size="11" fill="#191919">backend</text>
+<text x="802" y="131.6" font-size="11" fill="#191919">our broker</text>
+<text x="802" y="240.4" font-size="11" fill="#191919">Mosquitto</text>
+<rect x="512" y="91" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="526" y="100" font-size="11" fill="#191919">our broker</text>
+<rect x="599.0" y="91" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="613.0" y="100" font-size="11" fill="#191919">Mosquitto</text>
+<rect x="679.5" y="91" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="693.5" y="100" font-size="11" fill="#191919">backend</text>
+</svg>

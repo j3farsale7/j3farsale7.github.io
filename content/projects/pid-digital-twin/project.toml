@@ -1,0 +1,38 @@
+title = "PID Digital Twin"
+summary = "A digital PID controller, a simulated plant and its digital twin running live in the browser, with fault detection, Bode margins, relay autotuning and system identification."
+category = "Control Systems"
+status = "complete"
+date = 2026-12-06
+order = 8
+tags = ["Control", "PID", "Kalman filter", "JavaScript", "SciPy"]
+repo = "https://github.com/j3farsale7/pid-digital-twin"
+demo = "https://j3farsale7.github.io/pid-digital-twin/"
+cover = "assets/screenshot.webp"
+cover_alt = "The web app with tuning sliders, live step response plots and the twin residual"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "Engine against the SciPy reference"
+value = "300 random cases agree"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "20 / 20"
+
+[[metrics]]
+label = "Twin fault detection"
+value = "9 to 20 ms, no false alarms"
+
+[[metrics]]
+label = "ARX identification fit"
+value = "97.4 %"
+
+[[figures]]
+src = "assets/architecture.svg"
+alt = "Architecture of PID Digital Twin"
+caption = "Architecture."
+
+[[figures]]
+src = "assets/step_responses.svg"
+alt = "Step responses of the three plants under PID control"
+caption = "Closed-loop step responses of the three plants."

@@ -1,0 +1,4 @@
+# Only needed for the tests. Building the site uses the Python standard library.
+pytest>=8
+markdown-it-py>=3,<5
+tomli>=2; python_version < "3.11"

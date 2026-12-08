@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<rect x="20" y="20" width="300" height="430" rx="10" fill="#f6f8fb" stroke="#e7e7e7"/>
+<text x="170" y="44" text-anchor="middle" font-weight="600" fill="#191919">Network (choose one)</text>
+<rect x="40" y="60" width="260" height="170" rx="8" fill="#eaf3fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="170.0" y="82" text-anchor="middle" font-weight="600" fill="#191919">Simulator (netmon.sim)</text>
+<text x="170.0" y="102" text-anchor="middle" font-size="12" fill="#666666">event-driven fluid model</text>
+<text x="170.0" y="118" text-anchor="middle" font-size="12" fill="#666666">OSPF-cost shortest paths</text>
+<text x="170.0" y="134" text-anchor="middle" font-size="12" fill="#666666">max-min fair bandwidth sharing</text>
+<text x="170.0" y="150" text-anchor="middle" font-size="12" fill="#666666">failures, reboots, Poisson traffic</text>
+<text x="170.0" y="166" text-anchor="middle" font-size="12" fill="#666666">one SNMP agent per router</text>
+<text x="170.0" y="182" text-anchor="middle" font-size="12" fill="#666666">own BER codec, UDP on localhost</text>
+<rect x="40" y="250" width="260" height="180" rx="8" fill="#fff3ec" stroke="#f47230" stroke-width="1.5"/>
+<text x="170.0" y="272" text-anchor="middle" font-weight="600" fill="#191919">Mininet lab (mininet/lab.py)</text>
+<text x="170.0" y="292" text-anchor="middle" font-size="12" fill="#666666">Linux namespaces as routers</text>
+<text x="170.0" y="308" text-anchor="middle" font-size="12" fill="#666666">veth links shaped with tc HTB</text>
+<text x="170.0" y="324" text-anchor="middle" font-size="12" fill="#666666">net-snmp snmpd per router</text>
+<text x="170.0" y="340" text-anchor="middle" font-size="12" fill="#666666">softflowd NetFlow v5 export</text>
+<text x="170.0" y="356" text-anchor="middle" font-size="12" fill="#666666">iperf3 traffic</text>
+<text x="170.0" y="372" text-anchor="middle" font-size="12" fill="#666666">management net 10.255.0.0/24</text>
+<rect x="400" y="20" width="300" height="430" rx="10" fill="#f6f8fb" stroke="#e7e7e7"/>
+<text x="550" y="44" text-anchor="middle" font-weight="600" fill="#191919">Collector (netmon.collector)</text>
+<rect x="420" y="60" width="260" height="92" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="550.0" y="82" text-anchor="middle" font-weight="600" fill="#191919">Poller</text>
+<text x="550.0" y="102" text-anchor="middle" font-size="12" fill="#666666">GETBULK, sysUpTime as non-repeater</text>
+<text x="550.0" y="118" text-anchor="middle" font-size="12" fill="#666666">64 or 32-bit counters, bounded fan-out</text>
+<rect x="420" y="162" width="260" height="58" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="550.0" y="184" text-anchor="middle" font-weight="600" fill="#191919">Trap receiver</text>
+<text x="550.0" y="204" text-anchor="middle" font-size="12" fill="#666666">linkDown, linkUp, coldStart</text>
+<rect x="420" y="230" width="260" height="58" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="550.0" y="252" text-anchor="middle" font-weight="600" fill="#191919">Flow collector</text>
+<text x="550.0" y="272" text-anchor="middle" font-size="12" fill="#666666">NetFlow v5, top talkers, loss count</text>
+<rect x="420" y="298" width="260" height="76" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="550.0" y="320" text-anchor="middle" font-weight="600" fill="#191919">Rates, discovery, alerts</text>
+<text x="550.0" y="340" text-anchor="middle" font-size="12" fill="#666666">wrap and reboot aware rates</text>
+<text x="550.0" y="356" text-anchor="middle" font-size="12" fill="#666666">L3 topology from ipAddrTable</text>
+<rect x="420" y="384" width="260" height="56" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="550.0" y="406" text-anchor="middle" font-weight="600" fill="#191919">SQLite store</text>
+<text x="550.0" y="426" text-anchor="middle" font-size="12" fill="#666666">samples, events, downsampling</text>
+<rect x="760" y="140" width="180" height="120" rx="8" fill="#eafaf5" stroke="#00b894" stroke-width="1.5"/>
+<text x="850.0" y="162" text-anchor="middle" font-weight="600" fill="#191919">Web server</text>
+<text x="850.0" y="182" text-anchor="middle" font-size="12" fill="#666666">asyncio HTTP</text>
+<text x="850.0" y="198" text-anchor="middle" font-size="12" fill="#666666">JSON API</text>
+<text x="850.0" y="214" text-anchor="middle" font-size="12" fill="#666666">Server-Sent Events</text>
+<rect x="760" y="300" width="180" height="120" rx="8" fill="#eafaf5" stroke="#00b894" stroke-width="1.5"/>
+<text x="850.0" y="322" text-anchor="middle" font-weight="600" fill="#191919">Browser UI</text>
+<text x="850.0" y="342" text-anchor="middle" font-size="12" fill="#666666">live topology map</text>
+<text x="850.0" y="358" text-anchor="middle" font-size="12" fill="#666666">traffic charts</text>
+<text x="850.0" y="374" text-anchor="middle" font-size="12" fill="#666666">alerts, flows</text>
+<line x1="300" y1="106" x2="418" y2="106" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="359.0" y="100.0" text-anchor="middle" font-size="11" fill="#191919">SNMP get/bulk</text>
+<line x1="300" y1="191" x2="418" y2="191" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="359.0" y="185.0" text-anchor="middle" font-size="11" fill="#191919">traps</text>
+<line x1="300" y1="259" x2="418" y2="259" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="359.0" y="253.0" text-anchor="middle" font-size="11" fill="#191919">NetFlow v5</text>
+<line x1="680" y1="200" x2="758" y2="200" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="850" y1="260" x2="850" y2="298" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="870" y="284" font-size="11" fill="#191919">SSE</text>
+</svg>

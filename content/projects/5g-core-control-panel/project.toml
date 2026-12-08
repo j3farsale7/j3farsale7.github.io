@@ -1,0 +1,31 @@
+title = "5G Core Control Panel"
+summary = "A full 5G standalone network on one laptop (Open5GS core, UERANSIM gNB and phones) with a web panel and live call-flow ladder from an NGAP, NAS and PFCP decoder written from the 3GPP specs."
+category = "Networking"
+status = "complete"
+date = 2026-12-06
+order = 5
+tags = ["5G", "Open5GS", "UERANSIM", "Docker", "Python"]
+repo = "https://github.com/j3farsale7/5g-core-control-panel"
+cover = "assets/architecture.svg"
+cover_alt = "Architecture of 5G Core Control Panel"
+
+[[metrics]]
+label = "End-to-end checks on the live network"
+value = "28 / 28"
+
+[[metrics]]
+label = "Frames matching Wireshark field by field"
+value = "896"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "36 / 36"
+
+[[metrics]]
+label = "Phones attached at once"
+value = "16, all with data"
+
+[[figures]]
+src = "assets/callflow.svg"
+alt = "Ladder diagram of a 5G registration and PDU session decoded by the panel"
+caption = "A registration and PDU session as decoded and drawn by the panel."

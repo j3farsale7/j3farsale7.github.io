@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 504" width="850" height="504" role="img" aria-label="Page weight per page">
+<title>Page weight per page</title>
+<rect width="850" height="504" fill="#ffffff"/>
+<text x="24" y="32" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1b1f24" text-anchor="start" font-weight="600">Page weight per page (HTML + CSS + JS + images)</text>
+<text x="24" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Measured on the built site. Dashed line: budget of 350 kB enforced by make check.</text>
+<line x1="330.0" y1="58" x2="330.0" y2="454" stroke="#e4e8ec" stroke-width="1"/>
+<text x="330.0" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">0 kB</text>
+<line x1="390.2" y1="58" x2="390.2" y2="454" stroke="#e4e8ec" stroke-width="1"/>
+<text x="390.22408963585434" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">50 kB</text>
+<line x1="450.4" y1="58" x2="450.4" y2="454" stroke="#e4e8ec" stroke-width="1"/>
+<text x="450.4481792717087" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">100 kB</text>
+<line x1="510.7" y1="58" x2="510.7" y2="454" stroke="#e4e8ec" stroke-width="1"/>
+<text x="510.6722689075631" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">150 kB</text>
+<line x1="570.9" y1="58" x2="570.9" y2="454" stroke="#e4e8ec" stroke-width="1"/>
+<text x="570.8963585434174" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">200 kB</text>
+<line x1="631.1" y1="58" x2="631.1" y2="454" stroke="#e4e8ec" stroke-width="1"/>
+<text x="631.1204481792718" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">250 kB</text>
+<line x1="691.3" y1="58" x2="691.3" y2="454" stroke="#e4e8ec" stroke-width="1"/>
+<text x="691.3445378151262" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">300 kB</text>
+<line x1="751.6" y1="58" x2="751.6" y2="454" stroke="#e4e8ec" stroke-width="1"/>
+<text x="751.5686274509804" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">350 kB</text>
+<text x="320" y="76" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">network-intrusion-detection/</text>
+<path d="M330.0,64.0 H585.6 Q589.6,64.0 589.6,68.0 V74.0 Q589.6,78.0 585.6,78.0 H330.0 Z" fill="#0b6e6e"><title>network-intrusion-detection/: 215.5 kB</title></path>
+<text x="595.5754621848739" y="76" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">215.5 kB</text>
+<text x="320" y="106" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">pid-digital-twin/</text>
+<path d="M330.0,94.0 H570.3 Q574.3,94.0 574.3,98.0 V104.0 Q574.3,108.0 570.3,108.0 H330.0 Z" fill="#0b6e6e"><title>pid-digital-twin/: 202.9 kB</title></path>
+<text x="580.3303361344538" y="106" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">202.9 kB</text>
+<text x="320" y="136" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">home page</text>
+<path d="M330.0,124.0 H562.5 Q566.5,124.0 566.5,128.0 V134.0 Q566.5,138.0 562.5,138.0 H330.0 Z" fill="#0b6e6e"><title>home page: 196.3 kB</title></path>
+<text x="572.4542296918768" y="136" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">196.3 kB</text>
+<text x="320" y="166" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">sdr-modulation-lab/</text>
+<path d="M330.0,154.0 H487.8 Q491.8,154.0 491.8,158.0 V164.0 Q491.8,168.0 487.8,168.0 H330.0 Z" fill="#0b6e6e"><title>sdr-modulation-lab/: 134.4 kB</title></path>
+<text x="497.83899159663866" y="166" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">134.4 kB</text>
+<text x="320" y="196" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">iot-fleet-dashboard/</text>
+<path d="M330.0,184.0 H475.4 Q479.4,184.0 479.4,188.0 V194.0 Q479.4,198.0 475.4,198.0 H330.0 Z" fill="#0b6e6e"><title>iot-fleet-dashboard/: 124.0 kB</title></path>
+<text x="485.3605602240897" y="196" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">124.0 kB</text>
+<text x="320" y="226" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">network-monitoring-platform/</text>
+<path d="M330.0,214.0 H471.4 Q475.4,214.0 475.4,218.0 V224.0 Q475.4,228.0 471.4,228.0 H330.0 Z" fill="#0b6e6e"><title>network-monitoring-platform/: 120.7 kB</title></path>
+<text x="481.3929971988796" y="226" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">120.7 kB</text>
+<text x="320" y="256" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">rv32i-web-sim/</text>
+<path d="M330.0,244.0 H461.1 Q465.1,244.0 465.1,248.0 V254.0 Q465.1,258.0 461.1,258.0 H330.0 Z" fill="#0b6e6e"><title>rv32i-web-sim/: 112.2 kB</title></path>
+<text x="471.1163585434174" y="256" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">112.2 kB</text>
+<text x="320" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">rv32i-pipeline-cpu/</text>
+<path d="M330.0,274.0 H445.4 Q449.4,274.0 449.4,278.0 V284.0 Q449.4,288.0 445.4,288.0 H330.0 Z" fill="#0b6e6e"><title>rv32i-pipeline-cpu/: 99.1 kB</title></path>
+<text x="455.365350140056" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">99.1 kB</text>
+<text x="320" y="316" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">ratchet-chat/</text>
+<path d="M330.0,304.0 H413.8 Q417.8,304.0 417.8,308.0 V314.0 Q417.8,318.0 413.8,318.0 H330.0 Z" fill="#0b6e6e"><title>ratchet-chat/: 72.9 kB</title></path>
+<text x="423.7525210084034" y="316" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">72.9 kB</text>
+<text x="320" y="346" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">portfolio-site/</text>
+<path d="M330.0,334.0 H385.2 Q389.2,334.0 389.2,338.0 V344.0 Q389.2,348.0 385.2,348.0 H330.0 Z" fill="#0b6e6e"><title>portfolio-site/: 49.1 kB</title></path>
+<text x="395.1894397759104" y="346" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">49.1 kB</text>
+<text x="320" y="376" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">5g-core-control-panel/</text>
+<path d="M330.0,364.0 H375.7 Q379.7,364.0 379.7,368.0 V374.0 Q379.7,378.0 375.7,378.0 H330.0 Z" fill="#0b6e6e"><title>5g-core-control-panel/: 41.3 kB</title></path>
+<text x="385.73425770308125" y="376" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">41.3 kB</text>
+<text x="320" y="406" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">web-logic-simulator/</text>
+<path d="M330.0,394.0 H364.2 Q368.2,394.0 368.2,398.0 V404.0 Q368.2,408.0 364.2,408.0 H330.0 Z" fill="#0b6e6e"><title>web-logic-simulator/: 31.7 kB</title></path>
+<text x="374.19050420168065" y="406" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">31.7 kB</text>
+<text x="320" y="436" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">404.html</text>
+<path d="M330.0,424.0 H344.8 Q348.8,424.0 348.8,428.0 V434.0 Q348.8,438.0 344.8,438.0 H330.0 Z" fill="#0b6e6e"><title>404.html: 15.6 kB</title></path>
+<text x="354.8356862745098" y="436" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">15.6 kB</text>
+<line x1="751.6" y1="54" x2="751.6" y2="454" stroke="#1b1f24" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="751.5686274509804" y="50" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#1b1f24" text-anchor="middle" font-weight="normal">budget</text>
+</svg>

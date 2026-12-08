@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" aria-label="Build and verification flow of the portfolio site">
+<title>Build and verification flow of the portfolio site</title>
+<rect width="1100" height="520" fill="#ffffff"/>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#1b1f24" text-anchor="start" font-weight="600">Portfolio site: build and verification flow</text>
+<rect x="24" y="70" width="210" height="150" rx="8" fill="#fff8e6" stroke="#bf8700" stroke-width="1.2"/>
+<text x="129.0" y="92" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">Content</text>
+<text x="129.0" y="110" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">site.toml</text>
+<text x="129.0" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">content/projects/&lt;slug&gt;/</text>
+<text x="129.0" y="140" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">  project.toml</text>
+<text x="129.0" y="155" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">  writeup.md</text>
+<text x="129.0" y="170" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">  assets/</text>
+<rect x="24" y="240" width="210" height="70" rx="8" fill="#fff8e6" stroke="#bf8700" stroke-width="1.2"/>
+<text x="129.0" y="262" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">Static files</text>
+<text x="129.0" y="280" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">static/style.css, site.js</text>
+<rect x="270" y="60" width="520" height="270" rx="12" fill="none" stroke="#0b6e6e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="280" y="80" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0b6e6e" text-anchor="start" font-weight="600">sitegen (Python standard library only)</text>
+<rect x="290" y="95" width="150" height="95" rx="8" fill="#f4f6f8" stroke="#8c959f" stroke-width="1.2"/>
+<text x="365.0" y="117" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">content.py</text>
+<text x="365.0" y="135" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">load TOML</text>
+<text x="365.0" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">validate schema</text>
+<text x="365.0" y="165" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">report all problems</text>
+<rect x="465" y="95" width="150" height="95" rx="8" fill="#f4f6f8" stroke="#8c959f" stroke-width="1.2"/>
+<text x="540.0" y="117" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">markdown.py</text>
+<text x="540.0" y="135" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">CommonMark subset</text>
+<text x="540.0" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">+ tables, no raw HTML</text>
+<text x="540.0" y="165" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">heading ids</text>
+<rect x="640" y="95" width="130" height="95" rx="8" fill="#f4f6f8" stroke="#8c959f" stroke-width="1.2"/>
+<text x="705.0" y="117" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">templates.py</text>
+<text x="705.0" y="135" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">escaped HTML</text>
+<text x="705.0" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">cards, pages, TOC</text>
+<rect x="465" y="220" width="305" height="90" rx="8" fill="#f4f6f8" stroke="#8c959f" stroke-width="1.2"/>
+<text x="617.5" y="242" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">build.py</text>
+<text x="617.5" y="260" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">fingerprinted CSS and JS, assets copied</text>
+<text x="617.5" y="275" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">sitemap.xml, robots.txt, 404, .nojekyll</text>
+<text x="617.5" y="290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">deterministic output</text>
+<line x1="234" y1="145" x2="290" y2="145" stroke="#57606a" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="234" y1="275" x2="465" y2="275" stroke="#57606a" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="440" y1="142" x2="465" y2="142" stroke="#57606a" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="615" y1="142" x2="640" y2="142" stroke="#57606a" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="705" y1="190" x2="705" y2="220" stroke="#57606a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="830" y="95" width="240" height="80" rx="8" fill="#e3f2f1" stroke="#0b6e6e" stroke-width="1.2"/>
+<text x="950.0" y="117" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">build/site/</text>
+<text x="950.0" y="135" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">static HTML, CSS, JS, SVG</text>
+<rect x="830" y="200" width="240" height="110" rx="8" fill="#e3f2f1" stroke="#0b6e6e" stroke-width="1.2"/>
+<text x="950.0" y="222" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">checks.py (make check)</text>
+<text x="950.0" y="240" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">well-formed HTML, unique ids</text>
+<text x="950.0" y="255" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">internal links and anchors</text>
+<text x="950.0" y="270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">a11y: lang, one h1, alt, levels</text>
+<text x="950.0" y="285" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">page weight budget</text>
+<line x1="770" y1="250" x2="830" y2="140" stroke="#57606a" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="950" y1="175" x2="950" y2="200" stroke="#57606a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="24" y="360" width="760" height="140" rx="12" fill="none" stroke="#8250df" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="34" y="380" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8250df" text-anchor="start" font-weight="600">tests (make test, make fuzz, make mutation)</text>
+<rect x="44" y="395" width="220" height="90" rx="8" fill="#f5f0ff" stroke="#8250df" stroke-width="1.2"/>
+<text x="154.0" y="417" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">Differential test</text>
+<text x="154.0" y="435" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">random Markdown documents</text>
+<text x="154.0" y="450" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">vs markdown-it-py (reference)</text>
+<text x="154.0" y="465" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">must match exactly</text>
+<rect x="284" y="395" width="220" height="90" rx="8" fill="#f5f0ff" stroke="#8250df" stroke-width="1.2"/>
+<text x="394.0" y="417" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">Unit and end-to-end</text>
+<text x="394.0" y="435" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">schema errors, escaping, base URL</text>
+<text x="394.0" y="450" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">determinism, checker defects</text>
+<rect x="524" y="395" width="240" height="90" rx="8" fill="#f5f0ff" stroke="#8250df" stroke-width="1.2"/>
+<text x="644.0" y="417" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">Mutation testing</text>
+<text x="644.0" y="435" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">44 bugs injected one at a time</text>
+<text x="644.0" y="450" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">suite must fail for each</text>
+<line x1="154" y1="395" x2="540" y2="190" stroke="#57606a" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#head)"/>
+<rect x="830" y="360" width="240" height="140" rx="8" fill="#f4f6f8" stroke="#1b1f24" stroke-width="1.2"/>
+<text x="950.0" y="382" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1b1f24" text-anchor="middle" font-weight="600">GitHub Actions</text>
+<text x="950.0" y="400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">on every push: test, fuzz,</text>
+<text x="950.0" y="415" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">mutation, build, check</text>
+<text x="950.0" y="430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">on main: deploy to</text>
+<text x="950.0" y="445" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">GitHub Pages</text>
+<line x1="950" y1="310" x2="950" y2="360" stroke="#57606a" stroke-width="1.6" marker-end="url(#head)"/>
+</svg>

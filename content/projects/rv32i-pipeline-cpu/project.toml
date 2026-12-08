@@ -1,0 +1,36 @@
+title = "RV32I 5-Stage Pipelined RISC-V CPU"
+summary = "A RISC-V CPU written from scratch in Verilog with forwarding, a load-use interlock and a BTB branch predictor, checked instruction by instruction against an independent Python model."
+category = "Digital Design and Computer Architecture"
+status = "complete"
+date = 2026-12-05
+order = 1
+tags = ["Verilog", "RISC-V", "Icarus Verilog", "Verilator", "GTKWave", "Python"]
+repo = "https://github.com/j3farsale7/rv32i-pipeline-cpu"
+cover = "assets/architecture.svg"
+cover_alt = "Block diagram of the five pipeline stages IF, ID, EX, MEM and WB with forwarding paths, hazard unit and branch predictor"
+
+[[metrics]]
+label = "Official rv32ui tests"
+value = "41 / 41 pass"
+
+[[metrics]]
+label = "Instructions checked against the reference model"
+value = "3.1 M, 0 mismatches"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "17 / 17"
+
+[[metrics]]
+label = "CPI on C benchmarks"
+value = "1.06 to 1.13"
+
+[[figures]]
+src = "assets/pipeline_diagram.svg"
+alt = "Pipeline occupancy diagram showing forwarding, a load-use stall and two branch mispredicts being squashed"
+caption = "Pipeline diagram produced by the testbench: forwarding, a load-use stall and mispredict squashes. On the second loop iteration the BTB has learned the branch."
+
+[[figures]]
+src = "assets/waveform.svg"
+alt = "Waveform of the same run showing the program counter and each stage's instruction over time"
+caption = "The same run as a waveform, rendered from the simulation VCD."

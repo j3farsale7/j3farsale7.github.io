@@ -1,0 +1,27 @@
+title = "Logic Circuit Simulator"
+summary = "Draw a circuit in the browser and simulate it with real gate delays and four-valued logic, then export it as Verilog. Checked against a reference model and Icarus Verilog on thousands of random circuits."
+category = "Digital Design and Computer Architecture"
+status = "complete"
+date = 2026-12-06
+order = 3
+tags = ["JavaScript", "Verilog", "Icarus Verilog", "Event-driven simulation"]
+repo = "https://github.com/j3farsale7/web-logic-simulator"
+demo = "https://j3farsale7.github.io/web-logic-simulator/"
+cover = "assets/architecture.svg"
+cover_alt = "Architecture of Logic Circuit Simulator"
+
+[[metrics]]
+label = "Random circuits against the reference model"
+value = "1,200, 0 mismatches"
+
+[[metrics]]
+label = "Race-free Icarus Verilog runs matching"
+value = "561 / 561"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "24 / 24"
+
+[[metrics]]
+label = "Engine throughput"
+value = "2.2 to 4.7 M events/s"

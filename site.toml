@@ -1,0 +1,34 @@
+# Site-wide settings. Projects live in content/projects/<slug>/.
+
+[site]
+title = "Jaafar | Engineering Projects"
+author = "Jaafar"
+tagline = "Computer, electronic and communication systems projects. Every one runs in simulation with free tools, is checked against an independent reference model, and publishes measured results."
+description = "Portfolio of ICTE and CESE engineering projects: a pipelined RISC-V CPU, IoT, networking, software defined radio, 5G and security, each with write-ups, diagrams and results."
+about = """
+I build projects across Information and Communication Technology Engineering (ICTE) and Computer and Electronic Systems Engineering (CESE): digital design and computer architecture, embedded systems, networking, communications and the web.
+
+Each project is built so anyone can reproduce it on a laptop: it runs in simulation with free tools, and a single make command rebuilds every result. I care most about verification. Wherever possible the design is checked against an independent reference model, stressed with random tests, and the tests themselves are checked by injecting bugs on purpose.
+
+Each project page summarises the design, the headline results and the trade-offs, and links to the full write-up and code.
+"""
+# Full address of the live site, used for the sitemap and canonical links.
+site_url = "https://j3farsale7.github.io"
+# URL path the site is served under. "/" for a user site (username.github.io),
+# "/<repo>/" for a project site. "make build BASE_URL=/x/" overrides it.
+base_url = "/"
+# Display order of the filter chips. A project's category must be one of these.
+categories = [
+  "Digital Design and Computer Architecture",
+  "Embedded Systems",
+  "Control Systems",
+  "Communications and SDR",
+  "Networking",
+  "Security",
+  "Electronics and PCB",
+  "Web",
+]
+
+[[links]]
+label = "GitHub"
+url = "https://github.com/j3farsale7"

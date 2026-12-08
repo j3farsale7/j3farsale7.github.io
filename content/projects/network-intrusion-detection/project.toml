@@ -1,0 +1,37 @@
+title = "Network Intrusion Detection"
+summary = "A random forest written from scratch in NumPy, checked node by node against scikit-learn, trained on NSL-KDD and streaming its verdicts to a live dashboard."
+category = "Security"
+status = "complete"
+date = 2026-12-06
+order = 10
+tags = ["Machine learning", "NumPy", "NSL-KDD", "Python", "Network security"]
+repo = "https://github.com/j3farsale7/network-intrusion-detection"
+cover = "assets/screenshot.webp"
+cover_alt = "Intrusion detection dashboard with live traffic charts, the alert feed and the threshold slider"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "ROC AUC on KDDTest+"
+value = "0.9587"
+
+[[metrics]]
+label = "Detection rate and false alarms"
+value = "64.5 % and 2.7 %"
+
+[[metrics]]
+label = "Tree against scikit-learn"
+value = "300 problems, node by node"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "20 / 20"
+
+[[figures]]
+src = "assets/architecture.svg"
+alt = "Architecture of Network Intrusion Detection"
+caption = "Architecture."
+
+[[figures]]
+src = "assets/generalisation.svg"
+alt = "Chart of detection rate for attack types seen and not seen in training"
+caption = "Detection of attack types seen in training against novel ones."

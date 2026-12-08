@@ -1,0 +1,38 @@
+title = "SDR Modulation Lab"
+summary = "A complete digital radio link in the browser: BPSK to 64-QAM, single carrier or OFDM, a realistic channel, and a blind receiver, with live constellations, spectra and BER curves."
+category = "Communications and SDR"
+status = "complete"
+date = 2026-12-06
+order = 4
+tags = ["DSP", "OFDM", "QAM", "JavaScript", "NumPy"]
+repo = "https://github.com/j3farsale7/sdr-modulation-lab"
+demo = "https://j3farsale7.github.io/sdr-modulation-lab/"
+cover = "assets/screenshot.webp"
+cover_alt = "The lab showing single-carrier 16-QAM through two-ray multipath with constellation, spectrum and eye diagram"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "Checks against the NumPy reference"
+value = "213 / 213"
+
+[[metrics]]
+label = "Measured BER over theory"
+value = "0.977 to 1.020"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "26 / 26"
+
+[[metrics]]
+label = "Implementation loss at BER 1e-3"
+value = "0.01 to 1.21 dB"
+
+[[figures]]
+src = "assets/architecture.svg"
+alt = "Architecture of SDR Modulation Lab"
+caption = "Architecture."
+
+[[figures]]
+src = "assets/ber_sc.svg"
+alt = "BER curves of the single-carrier receivers against exact theory"
+caption = "Measured bit error rate of the single-carrier receivers against exact AWGN theory."

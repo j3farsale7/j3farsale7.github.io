@@ -1,0 +1,37 @@
+title = "IoT Fleet Dashboard"
+summary = "An IoT system built from the firmware up: ESP32 nodes in Wokwi and thousands of simulated nodes, a C MQTT client, an MQTT broker, a backend with alerts and a live dashboard that sends commands back."
+category = "Embedded Systems"
+status = "complete"
+date = 2026-12-06
+order = 7
+tags = ["ESP32", "Wokwi", "C", "MQTT", "Python", "JavaScript"]
+repo = "https://github.com/j3farsale7/iot-fleet-dashboard"
+cover = "assets/screenshot.webp"
+cover_alt = "Fleet dashboard with node status tiles, live telemetry charts and an alert feed"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "Fleet at 1 Hz"
+value = "1000 nodes, 0 lost"
+
+[[metrics]]
+label = "Peak throughput"
+value = "about 43,000 msg/s"
+
+[[metrics]]
+label = "Command round trip (p99)"
+value = "1.25 ms"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "39 / 39"
+
+[[figures]]
+src = "assets/architecture.svg"
+alt = "Architecture of IoT Fleet Dashboard"
+caption = "Architecture."
+
+[[figures]]
+src = "assets/fleet_scaling.svg"
+alt = "Chart of ingest rate and latency as the fleet grows to 1000 nodes"
+caption = "Fleet scaling: messages ingested and latency up to 1000 nodes at 1 Hz."

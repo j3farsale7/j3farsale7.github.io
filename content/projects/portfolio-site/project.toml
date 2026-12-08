@@ -1,0 +1,36 @@
+title = "This Portfolio Site"
+summary = "A static site generator written from scratch in Python with its own Markdown renderer, verified against a reference implementation and deployed to GitHub Pages by CI."
+category = "Web"
+status = "complete"
+date = 2026-12-05
+order = 11
+tags = ["Python", "HTML", "CSS", "GitHub Actions", "GitHub Pages"]
+repo = "https://github.com/j3farsale7/j3farsale7.github.io"
+cover = "assets/architecture.svg"
+cover_alt = "Flow diagram: content files go through validation, Markdown rendering, templates and the build, then the output checker, then GitHub Actions deploys to GitHub Pages"
+
+[[metrics]]
+label = "Random documents matched against the reference renderer"
+value = "100,000, 0 differences"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "44 / 44"
+
+[[metrics]]
+label = "Build dependencies"
+value = "None (Python standard library)"
+
+[[metrics]]
+label = "Largest page"
+value = "216 kB of a 350 kB budget"
+
+[[figures]]
+src = "assets/build_scaling.svg"
+alt = "Line chart of build time rising linearly from about 25 ms for 10 projects to about 1.3 s for 640 projects"
+caption = "Measured build time for synthetic sites of 10 to 640 projects. It grows linearly at about 2 ms per project."
+
+[[figures]]
+src = "assets/page_weight.svg"
+alt = "Bar chart of page weight for every page, all well under the 350 kB budget"
+caption = "Transfer size of every page including CSS, JavaScript and images, measured on the built site."

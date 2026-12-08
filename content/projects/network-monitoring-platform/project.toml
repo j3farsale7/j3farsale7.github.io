@@ -1,0 +1,37 @@
+title = "Network Monitoring Platform"
+summary = "SNMP and NetFlow monitoring built from the protocol level up: polling, traps, flow records, topology discovery, alerts and a live dashboard, tested on a simulator and a Mininet lab with real net-snmp."
+category = "Networking"
+status = "complete"
+date = 2026-12-06
+order = 6
+tags = ["SNMP", "NetFlow", "Mininet", "Python", "asyncio"]
+repo = "https://github.com/j3farsale7/network-monitoring-platform"
+cover = "assets/screenshot.webp"
+cover_alt = "Monitoring dashboard with the discovered topology, interface traffic charts and an alert list"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "Rate error against kernel counters (p99)"
+value = "0.23 %"
+
+[[metrics]]
+label = "1 s link flaps caught"
+value = "traps 10/10, polling 2/10"
+
+[[metrics]]
+label = "Poll cycle for 1,000 routers"
+value = "0.83 s"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "32 / 32"
+
+[[figures]]
+src = "assets/architecture.svg"
+alt = "Architecture of Network Monitoring Platform"
+caption = "Architecture."
+
+[[figures]]
+src = "assets/detection.svg"
+alt = "Chart comparing link flap detection by traps and by polling"
+caption = "One-second link flaps: traps catch all of them, five-second polling misses most."

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="980" height="430" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="600" fill="#191919">IoT fleet dashboard: architecture</text>
+
+  <!-- devices -->
+  <rect x="20" y="60" width="250" height="150" rx="8" fill="#eef5fd" stroke="#257de0"/>
+  <text x="34" y="84" font-size="14" font-weight="600" fill="#191919">Simulated fleet (node_sim, C)</text>
+  <text x="34" y="106" font-size="12" fill="#333">N virtual nodes, one TCP link each</text>
+  <rect x="34" y="118" width="222" height="52" rx="6" fill="#ffffff" stroke="#257de0"/>
+  <text x="44" y="138" font-size="12" fill="#191919">fw_core: filter, alarms, deadband,</text>
+  <text x="44" y="156" font-size="12" fill="#191919">commands; mqtt_lite: MQTT client</text>
+  <text x="34" y="194" font-size="12" fill="#333">sensor model + fault injection</text>
+
+  <rect x="20" y="240" width="250" height="150" rx="8" fill="#eef5fd" stroke="#257de0"/>
+  <text x="34" y="264" font-size="14" font-weight="600" fill="#191919">ESP32 in Wokwi (Arduino)</text>
+  <text x="34" y="286" font-size="12" fill="#333">DHT22, battery potentiometer, LEDs</text>
+  <rect x="34" y="298" width="222" height="52" rx="6" fill="#ffffff" stroke="#257de0"/>
+  <text x="44" y="318" font-size="12" fill="#191919">the same fw_core and mqtt_lite</text>
+  <text x="44" y="336" font-size="12" fill="#191919">source files, unchanged</text>
+  <text x="34" y="374" font-size="12" fill="#333">Wi-Fi to a local or public broker</text>
+
+  <!-- broker -->
+  <rect x="360" y="130" width="200" height="180" rx="8" fill="#fff3ea" stroke="#f47230"/>
+  <text x="374" y="156" font-size="14" font-weight="600" fill="#191919">MQTT 3.1.1 broker</text>
+  <text x="374" y="178" font-size="12" fill="#333">Python asyncio, no dependencies</text>
+  <text x="374" y="202" font-size="12" fill="#333">QoS 0/1, retained, wills,</text>
+  <text x="374" y="220" font-size="12" fill="#333">keep-alive, persistent sessions,</text>
+  <text x="374" y="238" font-size="12" fill="#333">topic trie, $SYS statistics</text>
+  <text x="374" y="268" font-size="11" fill="#666">(or Mosquitto: same protocol)</text>
+
+  <!-- backend -->
+  <rect x="650" y="60" width="300" height="230" rx="8" fill="#e8f8f3" stroke="#00b894"/>
+  <text x="664" y="84" font-size="14" font-weight="600" fill="#191919">Backend (Python asyncio)</text>
+  <text x="664" y="108" font-size="12" fill="#333">ingest and validation</text>
+  <text x="664" y="128" font-size="12" fill="#333">alert engine: device alarms, will, silence,</text>
+  <text x="664" y="146" font-size="12" fill="#333">packet loss, battery forecast</text>
+  <text x="664" y="168" font-size="12" fill="#333">SQLite time series, batched writes</text>
+  <text x="664" y="190" font-size="12" fill="#333">commands with correlation id and timeout</text>
+  <text x="664" y="212" font-size="12" fill="#333">REST API, /metrics, Server-Sent Events</text>
+  <text x="664" y="234" font-size="12" fill="#333">coalesced to one frame per second</text>
+
+  <!-- dashboard -->
+  <rect x="650" y="320" width="300" height="80" rx="8" fill="#f4f4f4" stroke="#999"/>
+  <text x="664" y="344" font-size="14" font-weight="600" fill="#191919">Web dashboard (browser)</text>
+  <text x="664" y="366" font-size="12" fill="#333">fleet table, live charts, alert feed,</text>
+  <text x="664" y="384" font-size="12" fill="#333">remote commands; plain JavaScript</text>
+
+  <!-- arrows -->
+  <line x1="270" y1="130" x2="356" y2="190" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="270" y1="310" x2="356" y2="250" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="278" y="214" font-size="11" fill="#555">telemetry,</text>
+  <text x="278" y="228" font-size="11" fill="#555">status, acks</text>
+  <line x1="356" y1="290" x2="270" y2="350" stroke="#f47230" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+  <text x="306" y="362" font-size="11" fill="#f47230">commands (QoS 1)</text>
+
+  <line x1="560" y1="180" x2="646" y2="150" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="646" y1="200" x2="560" y2="230" stroke="#f47230" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+  <text x="566" y="128" font-size="11" fill="#555">subscribe</text>
+  <text x="566" y="142" font-size="11" fill="#555">fleet/+/...</text>
+
+  <line x1="770" y1="290" x2="770" y2="316" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="830" y1="316" x2="830" y2="290" stroke="#f47230" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+  <text x="684" y="308" font-size="11" fill="#555">SSE, REST</text>
+  <text x="838" y="308" font-size="11" fill="#f47230">POST command</text>
+
+  <text x="370" y="396" font-size="11" fill="#666">Topics per device: fleet/&lt;id&gt;/telemetry,</text>
+  <text x="370" y="411" font-size="11" fill="#666">status (retained, last will), cmd, ack</text>
+</svg>

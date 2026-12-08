@@ -1,0 +1,37 @@
+title = "RatchetChat: End-to-End Encrypted Chat"
+summary = "End-to-end encrypted chat in the browser with X3DH key agreement and the Double Ratchet on WebCrypto, a from-scratch WebSocket relay that only sees ciphertext, and zero npm dependencies."
+category = "Security"
+status = "complete"
+date = 2026-12-06
+order = 9
+tags = ["Cryptography", "WebCrypto", "WebSockets", "Node.js", "Threat model"]
+repo = "https://github.com/j3farsale7/ratchet-chat"
+cover = "assets/screenshot.webp"
+cover_alt = "Two users chatting, with the protocol inspector showing the ratchet state and the ciphertext the server sees"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "Random adversarial conversations"
+value = "190 per run, all handled"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "27 / 27"
+
+[[metrics]]
+label = "Encrypt and decrypt per message"
+value = "0.22 / 0.23 ms"
+
+[[metrics]]
+label = "npm dependencies"
+value = "0"
+
+[[figures]]
+src = "assets/architecture.svg"
+alt = "Architecture of RatchetChat: End-to-End Encrypted Chat"
+caption = "Architecture."
+
+[[figures]]
+src = "assets/protocol-flow.svg"
+alt = "Diagram of the X3DH handshake and Double Ratchet message flow"
+caption = "Session setup and message flow between the two browsers and the relay."

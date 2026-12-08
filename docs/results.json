@@ -1,0 +1,67 @@
+{
+  "site": {
+    "pages": 13,
+    "files": 56,
+    "bytes": 1210654,
+    "links_checked": 251,
+    "page_weights": {
+      "404.html": 15638,
+      "index.html": 196312,
+      "projects/5g-core-control-panel/index.html": 41291,
+      "projects/iot-fleet-dashboard/index.html": 124004,
+      "projects/network-intrusion-detection/index.html": 215508,
+      "projects/network-monitoring-platform/index.html": 120710,
+      "projects/pid-digital-twin/index.html": 202851,
+      "projects/portfolio-site/index.html": 49141,
+      "projects/ratchet-chat/index.html": 72855,
+      "projects/rv32i-pipeline-cpu/index.html": 99101,
+      "projects/rv32i-web-sim/index.html": 112178,
+      "projects/sdr-modulation-lab/index.html": 134364,
+      "projects/web-logic-simulator/index.html": 31707
+    }
+  },
+  "scaling": [
+    {
+      "projects": 10,
+      "build_ms": 15.8,
+      "check_ms": 11.2,
+      "pages": 12
+    },
+    {
+      "projects": 20,
+      "build_ms": 30.7,
+      "check_ms": 21.8,
+      "pages": 22
+    },
+    {
+      "projects": 40,
+      "build_ms": 82.5,
+      "check_ms": 45.7,
+      "pages": 42
+    },
+    {
+      "projects": 80,
+      "build_ms": 144.4,
+      "check_ms": 85.2,
+      "pages": 82
+    },
+    {
+      "projects": 160,
+      "build_ms": 318.2,
+      "check_ms": 174.0,
+      "pages": 162
+    },
+    {
+      "projects": 320,
+      "build_ms": 605.1,
+      "check_ms": 352.8,
+      "pages": 322
+    },
+    {
+      "projects": 640,
+      "build_ms": 1266.9,
+      "check_ms": 784.6,
+      "pages": 642
+    }
+  ]
+}

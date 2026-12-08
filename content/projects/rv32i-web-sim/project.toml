@@ -1,0 +1,38 @@
+title = "RISC-V Pipeline Simulator in the Browser"
+summary = "The Verilog RTL of the RV32I pipeline compiled to WebAssembly: write assembly in a web page and watch every stage, forward and stall cycle by cycle, checked live against a reference model."
+category = "Digital Design and Computer Architecture"
+status = "complete"
+date = 2026-12-06
+order = 2
+tags = ["Verilator", "WebAssembly", "Emscripten", "RISC-V", "JavaScript"]
+repo = "https://github.com/j3farsale7/rv32i-web-sim"
+demo = "https://j3farsale7.github.io/rv32i-web-sim/"
+cover = "assets/screenshot.webp"
+cover_alt = "The simulator mid-run: a mispredicted branch in EX squashes IF and ID while an operand is forwarded from EX/MEM"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "Cycle exact against the Icarus testbench"
+value = "48 programs x 2"
+
+[[metrics]]
+label = "Instructions checked in lock-step"
+value = "2.8 M, 0 divergences"
+
+[[metrics]]
+label = "Injected bugs detected"
+value = "38 / 38"
+
+[[metrics]]
+label = "Speed in the browser"
+value = "2.67 M cycles/s"
+
+[[figures]]
+src = "assets/architecture.svg"
+alt = "Architecture of RISC-V Pipeline Simulator in the Browser"
+caption = "Architecture."
+
+[[figures]]
+src = "assets/cpi.svg"
+alt = "Bar chart of cycles per instruction with and without the branch predictor"
+caption = "Cycles per instruction measured in the browser build, predictor on and off."

@@ -135,6 +135,8 @@ def index_body(site: Site) -> str:
     links = "".join(
         f'<li><a class="button" href="{e(l.url)}" rel="me noopener">{e(l.label)}</a></li>' for l in site.links
     )
+    if links:
+        links = f'<ul class="hero-links">{links}</ul>'
     about = "".join(f"<p>{e(par.strip())}</p>" for par in site.about.split("\n\n") if par.strip())
     stats = ""
     if site.show_stats:
@@ -160,7 +162,7 @@ def index_body(site: Site) -> str:
 <div class="wrap">
 <h1>{e(site.heading)}</h1>
 <p class="tagline">{e(site.tagline)}</p>
-<ul class="hero-links">{links}</ul>
+{links}
 {stats}
 </div>
 </section>

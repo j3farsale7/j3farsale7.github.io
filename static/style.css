@@ -106,11 +106,11 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 /* Hero */
-.hero { padding: 72px 0 48px; background: linear-gradient(180deg, var(--accent-soft), var(--bg)); }
+.hero { padding: 72px 0 32px; background: linear-gradient(180deg, var(--accent-soft), var(--bg)); }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.1; margin: 0 0 12px; }
 .tagline { font-size: 1.25rem; color: var(--fg-muted); max-width: 720px; margin: 0 0 24px; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 0 0 36px; }
-.hero-links:last-child { margin-bottom: 0; }
+.hero .wrap > :last-child { margin-bottom: 0; }
 .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .stats div {
   min-width: 130px; padding: 12px 16px; border: 1px solid var(--border);
@@ -121,6 +121,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Project grid */
 #projects h2, .about h2 { font-size: 1.8rem; margin: 56px 0 16px; }
+#projects h2 { margin-top: 32px; }
 .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .chips button {

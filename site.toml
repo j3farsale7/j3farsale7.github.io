@@ -81,6 +81,6 @@ border = "#2d3640"
 code_background = "#1b2229"
 
 # Buttons under the tagline. Add or remove [[links]] blocks as you like.
-[[links]]
-label = "GitHub"
-url = "https://github.com/j3farsale7"
+# [[links]]
+# label = "GitHub"
+# url = "https://github.com/j3farsale7"

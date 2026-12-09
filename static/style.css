@@ -122,7 +122,17 @@ a:hover { text-decoration-thickness: 2px; }
 /* Project grid */
 #projects h2, .about h2 { font-size: 1.8rem; margin: 56px 0 16px; }
 #projects h2 { margin-top: 32px; }
-.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.filters { margin-bottom: 24px; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.filters .chips { margin-top: 12px; }
+.filter-toggle {
+  font: inherit; font-size: 0.92rem; padding: 7px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+}
+.filter-toggle:hover { border-color: var(--accent); }
+.filter-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.filter-toggle::after { content: " +"; }
+.filter-toggle[aria-expanded="true"]::after { content: " \2212"; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .chips button {
   font: inherit; font-size: 0.88rem; padding: 6px 12px; border-radius: 999px; cursor: pointer;

@@ -1,6 +1,7 @@
 // Project filter and search on the home page.
 // Progressive enhancement: without JavaScript every project is listed and the
-// filter bar stays hidden.
+// filter bar stays hidden. The area buttons stay folded away until the
+// "Filter by area" toggle opens them; closing them shows every area again.
 (function () {
   "use strict";
 
@@ -9,6 +10,8 @@
     if (!bar) return;
     var buttons = bar.querySelectorAll("button[data-filter]");
     var input = bar.querySelector("input[type=search]");
+    var toggle = bar.querySelector(".filter-toggle");
+    var chips = bar.querySelector(".chips");
     var cards = document.querySelectorAll(".card");
     var empty = document.querySelector(".no-results");
     var active = "";
@@ -37,10 +40,20 @@
     });
     input.addEventListener("input", apply);
 
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      chips.hidden = !open;
+      if (!open && active) buttons[0].click();
+    }
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
     // A link such as /?area=Networking opens the page with that filter on.
     var params = new URLSearchParams(window.location.search);
     var area = params.get("area");
     if (area) {
+      setOpen(true);
       buttons.forEach(function (b) { if (b.getAttribute("data-filter") === area) b.click(); });
     }
     bar.hidden = false;

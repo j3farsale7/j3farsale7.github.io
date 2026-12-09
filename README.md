@@ -42,7 +42,8 @@ inputs, and with bugs injected on purpose to prove the tests catch them.
 ### Pages
 
 * **Home page**: heading, tagline, links, optional counts (projects,
-  complete, in progress, areas), a filter bar by area with search, one card per project, and an About
+  complete, in progress, areas), a search box, a "Filter by area" button
+  that opens the area buttons, one card per project, and an About
   section. The filter is progressive enhancement: without JavaScript every
   project is listed and the bar stays hidden. A link such as
   `/?area=Networking` opens the page already filtered.

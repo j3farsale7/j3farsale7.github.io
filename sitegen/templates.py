@@ -151,12 +151,15 @@ def index_body(site: Site) -> str:
     filters = ""
     if site.show_filters:
         filters = f"""<div class="filters" hidden>
-<ul class="chips" aria-label="Filter by area">
+<div class="filter-bar">
+<button type="button" class="filter-toggle" aria-expanded="false" aria-controls="area-chips">Filter by area</button>
+<label class="search"><span class="visually-hidden">Search projects</span>
+<input type="search" placeholder="Search projects" autocomplete="off"></label>
+</div>
+<ul class="chips" id="area-chips" aria-label="Filter by area" hidden>
 <li><button type="button" data-filter="" aria-pressed="true">All</button></li>
 {chips}
 </ul>
-<label class="search"><span class="visually-hidden">Search projects</span>
-<input type="search" placeholder="Search projects" autocomplete="off"></label>
 </div>"""
     return f"""<section class="hero">
 <div class="wrap">

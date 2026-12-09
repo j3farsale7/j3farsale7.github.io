@@ -215,6 +215,9 @@ def test_home_defaults(factory, tmp_path):
     index = (out / "index.html").read_text(encoding="utf-8")
     assert "<h1>Tester</h1>" in index
     assert 'class="stats"' in index and 'class="filters"' in index
+    # The area buttons start folded away behind the toggle button.
+    assert 'aria-controls="area-chips"' in index
+    assert '<ul class="chips" id="area-chips" aria-label="Filter by area" hidden>' in index
 
 
 def test_real_site_has_no_stat_boxes(tmp_path):

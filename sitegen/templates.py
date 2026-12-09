@@ -73,7 +73,7 @@ def page(site: Site, assets: Assets, *, title: str, description: str, path: str,
 </main>
 <footer class="site-footer">
 <div class="wrap">
-<p>&copy; {e(str(_year(site)))} {e(site.author)}. Built with a small static site generator written for this site.</p>
+<p>&copy; {e(str(_year(site)))} {e(site.author)}.</p>
 </div>
 </footer>
 </body>

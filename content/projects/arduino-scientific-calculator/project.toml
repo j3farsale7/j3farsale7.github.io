@@ -1,0 +1,23 @@
+title = "Arduino Scientific Calculator"
+summary = "A scientific calculator on an Arduino Uno with a 6x6 keypad and a 16x2 LCD: trigonometry, logarithms, powers, factorials, two memories and Shift and Alpha modes. Simulated in Proteus, then built on real hardware."
+category = "Embedded Systems"
+status = "complete"
+date = 2025-04-28
+order = 16
+tags = ["Arduino", "C++", "Proteus", "Keypad", "LCD"]
+repo = "https://github.com/j3farsale7/Arduino-based-scientific-calculator"
+cover = "assets/screenshot.webp"
+cover_alt = "Proteus schematic of the calculator: an Arduino Uno, a 6x6 keypad with labelled function keys, and a 16x2 LCD"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "Keys"
+value = "36 (6x6 matrix)"
+
+[[metrics]]
+label = "Display"
+value = "16x2 character LCD"
+
+[[metrics]]
+label = "Memories"
+value = "2 (M1, M2)"

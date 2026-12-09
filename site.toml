@@ -14,14 +14,14 @@ title = "Jaafar | Engineering Projects"
 # Your name: used in the footer, the page metadata and as the default heading.
 author = "Jaafar"
 # One or two sentences under the big heading on the home page.
-tagline = "Computer, electronic and communication systems projects. Every one runs in simulation with free tools, is checked against an independent reference model, and publishes measured results."
+tagline = "Computer, electronic and communication systems projects, from verified hardware and networking designs to Android apps and machine learning. Each one comes with a write-up, diagrams and results."
 # Short summary that search engines and link previews show.
-description = "Portfolio of ICTE and CESE engineering projects: a pipelined RISC-V CPU, IoT, networking, software defined radio, 5G and security, each with write-ups, diagrams and results."
+description = "Portfolio of ICTE and CESE engineering projects: a pipelined RISC-V CPU, IoT, networking, software defined radio, 5G, security, Android apps and machine learning, each with write-ups, diagrams and results."
 # The About section at the bottom of the home page.
 about = """
 I build projects across Information and Communication Technology Engineering (ICTE) and Computer and Electronic Systems Engineering (CESE): digital design and computer architecture, embedded systems, networking, communications and the web.
 
-Each project is built so anyone can reproduce it on a laptop: it runs in simulation with free tools, and a single make command rebuilds every result. I care most about verification. Wherever possible the design is checked against an independent reference model, stressed with random tests, and the tests themselves are checked by injecting bugs on purpose.
+Most projects are built so anyone can reproduce them on a laptop: they run in simulation with free tools, and a single make command rebuilds every result. I care most about verification. Wherever possible the design is checked against an independent reference model, stressed with random tests, and the tests themselves are checked by injecting bugs on purpose.
 
 Each project page summarises the design, the headline results and the trade-offs, and links to the full write-up and code.
 """
@@ -39,6 +39,7 @@ categories = [
   "Networking",
   "Security",
   "Android",
+  "Machine Learning and AI",
   "Electronics and PCB",
   "Web",
 ]

@@ -212,7 +212,7 @@ def architecture() -> str:
              fill="#f5f0ff", stroke="#8250df")
     b += box(284, 395, 220, 90, "Unit and end-to-end", ["schema errors, escaping, base URL", "determinism, checker defects"],
              fill="#f5f0ff", stroke="#8250df")
-    b += box(524, 395, 240, 90, "Mutation testing", ["44 bugs injected one at a time", "suite must fail for each"],
+    b += box(524, 395, 240, 90, "Mutation testing", ["53 bugs injected one at a time", "suite must fail for each"],
              fill="#f5f0ff", stroke="#8250df")
     b += arrow(154, 395, 540, 190, dash="4 3")
     # Deploy

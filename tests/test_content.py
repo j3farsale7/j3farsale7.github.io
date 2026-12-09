@@ -135,3 +135,20 @@ def test_missing_thumbnail_file(factory):
 def test_thumbnail_needs_cover(factory):
     msg = problems_for(factory, BASE + 'thumbnail = "assets/t.webp"\n', assets={"assets/t.webp": b"x"})
     assert "thumbnail needs a cover" in msg
+
+
+def _home(factory, text):
+    factory.project("one")
+    path = factory.root / "site.toml"
+    path.write_text(path.read_text(encoding="utf-8") + "\n[home]\n" + text, encoding="utf-8")
+    with pytest.raises(ContentError) as err:
+        load_site(factory.root)
+    return str(err.value)
+
+
+def test_home_unknown_field(factory):
+    assert "unknown field 'show_stat'" in _home(factory, "show_stat = false\n")
+
+
+def test_home_wrong_type(factory):
+    assert "field 'show_stats' must be bool" in _home(factory, 'show_stats = "no"\n')

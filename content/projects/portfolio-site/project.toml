@@ -15,7 +15,7 @@ value = "100,000, 0 differences"
 
 [[metrics]]
 label = "Injected bugs detected"
-value = "44 / 44"
+value = "53 / 53"
 
 [[metrics]]
 label = "Build dependencies"
@@ -27,8 +27,8 @@ value = "216 kB of a 350 kB budget"
 
 [[figures]]
 src = "assets/build_scaling.svg"
-alt = "Line chart of build time rising linearly from about 25 ms for 10 projects to about 1.3 s for 640 projects"
-caption = "Measured build time for synthetic sites of 10 to 640 projects. It grows linearly at about 2 ms per project."
+alt = "Line chart of build time rising linearly from about 25 ms for 10 projects to under 2 s for 640 projects"
+caption = "Measured build time for synthetic sites of 10 to 640 projects. It grows linearly, at about 2 to 3 ms per project on this machine."
 
 [[figures]]
 src = "assets/page_weight.svg"

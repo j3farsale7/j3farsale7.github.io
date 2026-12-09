@@ -20,6 +20,7 @@ class Assets:
     css: str  # site-relative URL of the fingerprinted stylesheet
     js: str  # site-relative URL of the fingerprinted script
     favicon: str
+    theme: str = ""  # site-relative URL of the colour stylesheet
 
 
 def page(site: Site, assets: Assets, *, title: str, description: str, path: str,
@@ -47,9 +48,10 @@ def page(site: Site, assets: Assets, *, title: str, description: str, path: str,
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(canonical)}">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="{"light dark" if site.theme.dark_mode else "light"}">
 <link rel="icon" href="{e(assets.favicon)}" type="image/svg+xml">
 <link rel="stylesheet" href="{e(assets.css)}">
+{f'<link rel="stylesheet" href="{e(assets.theme)}">' if assets.theme else ""}
 <script src="{e(assets.js)}" defer></script>
 </head>
 <body class="{e(page_class)}">
@@ -134,29 +136,37 @@ def index_body(site: Site) -> str:
         f'<li><a class="button" href="{e(l.url)}" rel="me noopener">{e(l.label)}</a></li>' for l in site.links
     )
     about = "".join(f"<p>{e(par.strip())}</p>" for par in site.about.split("\n\n") if par.strip())
-    return f"""<section class="hero">
-<div class="wrap">
-<h1>{e(site.author)}</h1>
-<p class="tagline">{e(site.tagline)}</p>
-<ul class="hero-links">{links}</ul>
-<dl class="stats">
-<div><dt>Projects</dt><dd>{total}</dd></div>
-<div><dt>Complete</dt><dd>{done}</dd></div>
-{f"<div><dt>In progress</dt><dd>{active}</dd></div>" if active else ""}
-<div><dt>Areas</dt><dd>{len(used)}</dd></div>
-</dl>
-</div>
-</section>
-<section id="projects" class="wrap">
-<h2>Projects</h2>
-<div class="filters" hidden>
+    stats = ""
+    if site.show_stats:
+        stats = (
+            '<dl class="stats">'
+            f"<div><dt>Projects</dt><dd>{total}</dd></div>"
+            f"<div><dt>Complete</dt><dd>{done}</dd></div>"
+            + (f"<div><dt>In progress</dt><dd>{active}</dd></div>" if active else "")
+            + f"<div><dt>Areas</dt><dd>{len(used)}</dd></div>"
+            "</dl>"
+        )
+    filters = ""
+    if site.show_filters:
+        filters = f"""<div class="filters" hidden>
 <ul class="chips" aria-label="Filter by area">
 <li><button type="button" data-filter="" aria-pressed="true">All</button></li>
 {chips}
 </ul>
 <label class="search"><span class="visually-hidden">Search projects</span>
 <input type="search" placeholder="Search projects" autocomplete="off"></label>
+</div>"""
+    return f"""<section class="hero">
+<div class="wrap">
+<h1>{e(site.heading)}</h1>
+<p class="tagline">{e(site.tagline)}</p>
+<ul class="hero-links">{links}</ul>
+{stats}
 </div>
+</section>
+<section id="projects" class="wrap">
+<h2>Projects</h2>
+{filters}
 <ul class="cards">
 {cards}
 </ul>

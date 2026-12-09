@@ -30,6 +30,8 @@ def cmd_build(args) -> int:
             print("  " + p, file=sys.stderr)
         return 1
     write_report(report, Path(args.out).parent / "build-report.json")
+    for w in report.warnings:
+        print("Warning: " + w, file=sys.stderr)
     print(f"Built {len(report.pages)} pages, {report.files} files, "
           f"{report.bytes / 1024:.1f} KiB in {report.seconds * 1000:.0f} ms into {args.out}")
     return 0

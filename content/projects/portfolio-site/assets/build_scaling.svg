@@ -5,18 +5,22 @@
 <text x="24" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Median of 5 builds. Each synthetic project has the full RISC-V write-up.</text>
 <line x1="80" y1="370.0" x2="640" y2="370.0" stroke="#e4e8ec" stroke-width="1"/>
 <text x="72" y="374.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">0 ms</text>
-<line x1="80" y1="320.0" x2="640" y2="320.0" stroke="#e4e8ec" stroke-width="1"/>
-<text x="72" y="324.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">250 ms</text>
-<line x1="80" y1="270.0" x2="640" y2="270.0" stroke="#e4e8ec" stroke-width="1"/>
-<text x="72" y="274.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">500 ms</text>
+<line x1="80" y1="332.5" x2="640" y2="332.5" stroke="#e4e8ec" stroke-width="1"/>
+<text x="72" y="336.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">250 ms</text>
+<line x1="80" y1="295.0" x2="640" y2="295.0" stroke="#e4e8ec" stroke-width="1"/>
+<text x="72" y="299.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">500 ms</text>
+<line x1="80" y1="257.5" x2="640" y2="257.5" stroke="#e4e8ec" stroke-width="1"/>
+<text x="72" y="261.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">750 ms</text>
 <line x1="80" y1="220.0" x2="640" y2="220.0" stroke="#e4e8ec" stroke-width="1"/>
-<text x="72" y="224.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">750 ms</text>
-<line x1="80" y1="170.0" x2="640" y2="170.0" stroke="#e4e8ec" stroke-width="1"/>
-<text x="72" y="174.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">1000 ms</text>
-<line x1="80" y1="120.0" x2="640" y2="120.0" stroke="#e4e8ec" stroke-width="1"/>
-<text x="72" y="124.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">1250 ms</text>
+<text x="72" y="224.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">1000 ms</text>
+<line x1="80" y1="182.5" x2="640" y2="182.5" stroke="#e4e8ec" stroke-width="1"/>
+<text x="72" y="186.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">1250 ms</text>
+<line x1="80" y1="145.0" x2="640" y2="145.0" stroke="#e4e8ec" stroke-width="1"/>
+<text x="72" y="149.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">1500 ms</text>
+<line x1="80" y1="107.5" x2="640" y2="107.5" stroke="#e4e8ec" stroke-width="1"/>
+<text x="72" y="111.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">1750 ms</text>
 <line x1="80" y1="70.0" x2="640" y2="70.0" stroke="#e4e8ec" stroke-width="1"/>
-<text x="72" y="74.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">1500 ms</text>
+<text x="72" y="74.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">2000 ms</text>
 <text x="80.0" y="390" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">0</text>
 <text x="150.0" y="390" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">80</text>
 <text x="220.0" y="390" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">160</text>
@@ -27,13 +31,13 @@
 <text x="570.0" y="390" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">560</text>
 <text x="640.0" y="390" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">640</text>
 <text x="360.0" y="414" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">projects on the site</text>
-<polyline points="88.8,366.8 97.5,363.9 115.0,353.5 150.0,341.1 220.0,306.4 360.0,249.0 640.0,116.6" fill="none" stroke="#0b6e6e" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="88.8" cy="366.8" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>10 projects: 15.8 ms</title></circle>
-<circle cx="97.5" cy="363.9" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>20 projects: 30.7 ms</title></circle>
-<circle cx="115.0" cy="353.5" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>40 projects: 82.5 ms</title></circle>
-<circle cx="150.0" cy="341.1" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>80 projects: 144.4 ms</title></circle>
-<circle cx="220.0" cy="306.4" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>160 projects: 318.2 ms</title></circle>
-<circle cx="360.0" cy="249.0" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>320 projects: 605.1 ms</title></circle>
-<circle cx="640.0" cy="116.6" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>640 projects: 1266.9 ms</title></circle>
-<text x="632.0" y="104.62" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">1267 ms (1.98 ms per project)</text>
+<polyline points="88.8,364.8 97.5,358.8 115.0,354.8 150.0,337.7 220.0,317.2 360.0,230.0 640.0,99.4" fill="none" stroke="#0b6e6e" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="88.8" cy="364.8" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>10 projects: 34.7 ms</title></circle>
+<circle cx="97.5" cy="358.8" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>20 projects: 74.7 ms</title></circle>
+<circle cx="115.0" cy="354.8" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>40 projects: 101.2 ms</title></circle>
+<circle cx="150.0" cy="337.7" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>80 projects: 215.6 ms</title></circle>
+<circle cx="220.0" cy="317.2" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>160 projects: 352.2 ms</title></circle>
+<circle cx="360.0" cy="230.0" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>320 projects: 933.5 ms</title></circle>
+<circle cx="640.0" cy="99.4" r="5" fill="#0b6e6e" stroke="#ffffff" stroke-width="2"><title>640 projects: 1803.9 ms</title></circle>
+<text x="632.0" y="87.41499999999996" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#1b1f24" text-anchor="end" font-weight="normal">1804 ms (2.82 ms per project)</text>
 </svg>

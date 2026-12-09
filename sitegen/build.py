@@ -15,7 +15,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import markdown, templates
+from . import markdown, templates, theme
 from .content import ContentError, Site, load_site
 
 
@@ -25,6 +25,7 @@ class BuildReport:
     files: int = 0
     bytes: int = 0
     seconds: float = 0.0
+    warnings: list[str] = field(default_factory=list)
 
     def as_dict(self) -> dict:
         return {"pages": self.pages, "files": self.files, "bytes": self.bytes, "seconds": round(self.seconds, 4)}
@@ -72,12 +73,19 @@ def build(root: Path, out: Path, base_url: str | None = None) -> BuildReport:
     out.mkdir(parents=True)
 
     static = root / "static"
+    theme_css = out / "theme.css"
+    theme_css.write_text(theme.stylesheet(site.theme), encoding="utf-8")
     assets = templates.Assets(
         css=site.url(_fingerprint(static / "style.css", out, "assets")),
         js=site.url(_fingerprint(static / "site.js", out, "assets")),
         favicon=site.url("favicon.svg"),
+        theme=site.url(_fingerprint(theme_css, out, "assets")),
     )
-    shutil.copyfile(static / "favicon.svg", out / "favicon.svg")
+    theme_css.unlink()
+    (out / "favicon.svg").write_text(
+        theme.favicon(site.theme, (static / "favicon.svg").read_text(encoding="utf-8")), encoding="utf-8"
+    )
+    report.warnings = theme.contrast_warnings(site.theme)
 
     def emit(path: str, title: str, description: str, body: str, page_class: str = "") -> None:
         html = templates.page(site, assets, title=title, description=description,

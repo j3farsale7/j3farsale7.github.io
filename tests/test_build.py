@@ -189,3 +189,36 @@ thumbnail = "assets/small.webp"
     assert "big.webp" not in index
     assert 'src="assets/big.webp" alt="Big picture"' in page
     assert check_site(out).problems == []
+
+
+def _set_home(factory, text):
+    path = factory.root / "site.toml"
+    path.write_text(path.read_text(encoding="utf-8") + "\n[home]\n" + text, encoding="utf-8")
+
+
+def test_home_settings(factory, tmp_path):
+    factory.project("one")
+    _set_home(factory, 'heading = "Hello <there>"\nshow_stats = false\nshow_filters = false\n')
+    out = tmp_path / "out"
+    build(factory.root, out)
+    index = (out / "index.html").read_text(encoding="utf-8")
+    assert "<h1>Hello &lt;there&gt;</h1>" in index
+    assert 'class="stats"' not in index
+    assert 'class="filters"' not in index
+    assert check_site(out).problems == []
+
+
+def test_home_defaults(factory, tmp_path):
+    factory.project("one")
+    out = tmp_path / "out"
+    build(factory.root, out)
+    index = (out / "index.html").read_text(encoding="utf-8")
+    assert "<h1>Tester</h1>" in index
+    assert 'class="stats"' in index and 'class="filters"' in index
+
+
+def test_real_site_has_no_stat_boxes(tmp_path):
+    out = tmp_path / "out"
+    build(ROOT, out)
+    index = (out / "index.html").read_text(encoding="utf-8")
+    assert 'class="stats"' not in index

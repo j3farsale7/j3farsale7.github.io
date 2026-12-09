@@ -1,6 +1,6 @@
 # Portfolio Site with a Verified Static Site Generator
 
-My engineering portfolio, live at **https://j3farsale7.github.io**. It lists
+My engineering portfolio, live at **https://jaafarsaleh.dev**. It lists
 every project with a write-up, headline results, figures and, where a project
 has one, an embedded live demo.
 
@@ -13,13 +13,13 @@ inputs, and with bugs injected on purpose to prove the tests catch them.
 | | |
 |---|---|
 | **Generator** | about 1,600 lines of Python 3.11+, no runtime dependencies |
-| **Content model** | one folder per project: `project.toml` + `writeup.md` + `assets/` |
+| **Content model** | one folder per project: `project.toml` + `writeup.md` + `assets/`; site text, layout switches and colours in `site.toml` |
 | **Markdown** | CommonMark subset plus tables, raw HTML always escaped, unsafe link schemes refused |
 | **Differential test** | **100,000** random documents, output identical to markdown-it-py (reference) |
-| **Tests** | **581** pass (unit, end-to-end, directed and 500 random Markdown cases) |
-| **Mutation score** | **44 / 44** injected bugs detected |
+| **Tests** | **604** pass (unit, end-to-end, directed and 500 random Markdown cases) |
+| **Mutation score** | **53 / 53** injected bugs detected |
 | **Output checks** | well-formed HTML, every internal link and anchor, accessibility rules, page weight budget |
-| **Build time** | about 30 ms for this site, about 2 ms per extra project |
+| **Build time** | about 30 ms for this site, 2 to 3 ms per extra project |
 | **Largest page** | 216 kB including all images (budget 350 kB) |
 | **Deploy** | GitHub Actions: test, fuzz, mutation, build, check, then GitHub Pages |
 
@@ -36,12 +36,13 @@ inputs, and with bugs injected on purpose to prove the tests catch them.
 | Templates | Plain Python functions that build the home page, project pages and 404 page. Every data value is HTML-escaped | `sitegen/templates.py` |
 | Build | Fingerprints CSS and JS, copies project assets, writes `sitemap.xml`, `robots.txt` and `.nojekyll`. Deterministic output | `sitegen/build.py` |
 | Checker | Reads only the output folder and checks structure, links, accessibility and page weight | `sitegen/checks.py` |
+| Theme | Turns the `[colors]` settings into a stylesheet and favicon, and checks text contrast | `sitegen/theme.py` |
 | CLI | `build`, `check`, `serve`, `new` | `sitegen/__main__.py` |
 
 ### Pages
 
-* **Home page**: name, tagline, counts (projects, complete, in progress,
-  areas), a filter bar by area with search, one card per project, and an About
+* **Home page**: heading, tagline, links, optional counts (projects,
+  complete, in progress, areas), a filter bar by area with search, one card per project, and an About
   section. The filter is progressive enhancement: without JavaScript every
   project is listed and the bar stays hidden. A link such as
   `/?area=Networking` opens the page already filtered.
@@ -51,31 +52,76 @@ inputs, and with bugs injected on purpose to prove the tests catch them.
   the previous and next project. Unfinished projects show a notice.
 * **404 page**, **sitemap.xml** and **robots.txt**.
 
-The pages follow the visitor's light or dark preference, work on phones, need
-no external fonts or frameworks, and load a 2 kB script.
+The pages follow the visitor's light or dark preference (or stay light, as a
+setting), work on phones, need no external fonts or frameworks, and load a
+2 kB script. Colours come from `site.toml` through a generated stylesheet,
+and the build warns about any text colour with a WCAG contrast below 4.5:1.
 
 ---
 
-## Adding a project
+## Editing your site
 
-Each project is one folder in `content/projects/`. The folder name is the URL:
-`content/projects/iot-fleet-dashboard/` becomes `/projects/iot-fleet-dashboard/`.
+### Who can change it
+
+Only accounts with write access to this repository can change the site, and
+by default that is only the owner. Anyone can read the code and suggest a
+change with a pull request, but nothing reaches the site unless the owner
+merges it. To keep it that way, check **Settings, Collaborators** in the
+repository and make sure nobody else is listed.
+
+### Where everything is
+
+| To change | Edit |
+|---|---|
+| Big heading, tagline, About text, browser tab title | `site.toml`, `[site]` and `[home]` |
+| Show or hide the count boxes, or the filter and search bar | `site.toml`, `[home]`: `show_stats`, `show_filters` |
+| Colours (light and dark) | `site.toml`, `[colors]` and `[colors.dark]` |
+| Buttons under the tagline (GitHub, LinkedIn, CV...) | `site.toml`, `[[links]]` blocks |
+| The areas used to group projects | `site.toml`, `categories` |
+| A project's card and page | `content/projects/<name>/project.toml` and `writeup.md` |
+| Project order | `order` in each `project.toml` (smaller comes first) |
+
+`site.toml` is commented line by line, so open it in any text editor (VS Code,
+Notepad++ or Notepad) and change the text between the quotes.
+
+**Colours** are hex codes such as `"#0b6e6e"`. Change any of them, and the
+build prints a warning if a text colour becomes hard to read:
 
 ```
-content/projects/rv32i-pipeline-cpu/
-  project.toml     metadata
-  writeup.md       the write-up shown on the project page
-  assets/          images used by the two files above
+Warning: light mode: body text (text #cccccc on background #ffffff) has contrast 1.61:1, below the 4.5:1 needed to be easy to read
 ```
 
-`make new` creates the folder from a template:
+Set `dark_mode = false` to keep the light colours even for visitors who use
+dark mode. The favicon follows the `accent` colour.
 
-```
-$ make new SLUG=my-new-project TITLE="My New Project" CATEGORY="Web"
-Created content/projects/my-new-project: edit project.toml and writeup.md, then run make build
-```
+### Add a project
 
-A `project.toml` looks like this (from the RISC-V project):
+1. Create the folder from the template (the name becomes the web address,
+   lower case words joined by `-`):
+
+   ```
+   python -m sitegen new my-android-app --title "My Android App" --category "Android"
+   ```
+
+   ```
+   Created content/projects/my-android-app: edit project.toml and writeup.md, then run make build
+   ```
+
+   With `make`: `make new SLUG=my-android-app TITLE="My Android App" CATEGORY="Android"`.
+   The category must be one of `categories` in `site.toml`; "Android" is
+   already there. To add a new area, add it to that list first.
+2. Fill in `content/projects/my-android-app/project.toml` (fields below) and
+   write the page text in `writeup.md`, starting with `## Overview`.
+3. Put images in its `assets/` folder and point to them from `project.toml`
+   (`cover`, `thumbnail`, `[[figures]]`) or from the write-up
+   (`![What it shows](assets/picture.png)`). For a phone app, a 16:9
+   `thumbnail` (for example 640 x 360) makes the home page card look best;
+   without one, the card shows the whole cover image.
+
+To remove a project, delete its folder. To hide one for a while, move the
+folder out of `content/projects/`.
+
+The fields of `project.toml`, from the RISC-V project:
 
 ```toml
 title = "RV32I 5-Stage Pipelined RISC-V CPU"
@@ -105,10 +151,10 @@ Write-ups start at `##` headings, because the project title is the page's only
 `h1`. Images in a write-up use paths relative to the project folder, for
 example `![Block diagram](assets/architecture.svg)`.
 
-If a data file is wrong, the build stops and lists every problem:
+If something is wrong, the build stops and lists every problem:
 
 ```
-$ make build
+$ python -m sitegen build
 Build failed, fix these problems:
   projects/my-new-project/project.toml: category 'Robotics' is not listed in site.toml categories
   projects/my-new-project/project.toml: status 'finished' must be one of complete, in-progress, planned
@@ -116,14 +162,33 @@ Build failed, fix these problems:
 
 The checks cover required fields and their types, unknown fields (catches
 typos such as `titel`), allowed statuses and categories, URL format, unique
-`order`, that every cover and figure file exists and has alt text, summary
-length, a write-up for every complete project, and no `#` headings in
-write-ups.
+`order`, that every cover, thumbnail and figure file exists and has alt text,
+summary length, a write-up for every complete project, no `#` headings in
+write-ups, and every colour.
 
-Site-wide settings (name, tagline, About text, links, categories, address) are
-in `site.toml`.
+### Preview before publishing
 
----
+```
+python -m sitegen serve
+```
+
+Open http://localhost:8000/, look at your change, then press Ctrl+C. Run
+`python -m sitegen check` as well to catch broken links or missing alt text.
+(With `make`: `make serve` and `make check`.)
+
+### Publish with GitHub Desktop
+
+1. Open GitHub Desktop. If the repository is not listed, use **File, Add
+   local repository** and pick this folder.
+2. The **Changes** tab lists every file you changed. Click one to see exactly
+   what changed.
+3. Write a short summary at the bottom left (for example "Add My Android
+   App"), then click **Commit to main**.
+4. Click **Push origin** at the top.
+5. The **Actions** tab of the repository on github.com shows the run. When it
+   turns green (about 2 minutes), the live site has the change. If it turns
+   red, open it: the failing step shows the same message the build shows on
+   your laptop.
 
 ## Verification
 
@@ -131,10 +196,11 @@ in `site.toml`.
 |---|---|---|
 | **Differential Markdown test** (`tests/test_markdown.py`, `tests/mdgen.py`) | Random documents built from the supported subset are rendered by `sitegen.markdown` and by markdown-it-py, the reference CommonMark implementation. The outputs must be identical after whitespace normalisation | 100,000 documents (seeds 0 to 99,999), 0 differences |
 | **Directed Markdown cases** | Escaping, unsafe links, attribute quoting, heading ids, table padding and alignment, Windows line endings | 27 tests pass |
-| **Content validation** (`tests/test_content.py`) | One test per schema rule, plus "all problems reported at once" | 22 tests pass |
+| **Content validation** (`tests/test_content.py`) | One test per schema rule, plus "all problems reported at once" | 24 tests pass |
 | **Output checker** (`tests/test_checks.py`) | One tiny site per defect class, each with exactly that defect, and one clean site that must pass | 18 tests pass |
-| **End-to-end build** (`tests/test_build.py`) | The real site under `/` and under `/portfolio/` passes every check; data values are escaped; builds are byte-identical; fingerprints change with content; stale files are removed; sitemap, TOC, pager, counters and card thumbnails are right | 14 tests pass |
-| **Mutation testing** (`scripts/mutation_test.py`) | 44 realistic bugs injected one at a time into every module. The suite must fail for each | 44 / 44 detected |
+| **End-to-end build** (`tests/test_build.py`) | The real site under `/` and under `/portfolio/` passes every check; data values are escaped; builds are byte-identical; fingerprints change with content; stale files are removed; sitemap, TOC, pager, counters, card thumbnails and home page settings are right | 17 tests pass |
+| **Colours** (`tests/test_theme.py`) | Defaults match the stylesheet, known WCAG contrast values, custom colours reach the page and favicon, bad colours are rejected, low contrast warns | 18 tests pass |
+| **Mutation testing** (`scripts/mutation_test.py`) | 53 realistic bugs injected one at a time into every module. The suite must fail for each | 53 / 53 detected |
 
 ### What the random test found
 
@@ -161,8 +227,9 @@ applies one bug and runs the test suite. The working tree is never touched.
 | Area | Injected bugs (all detected) |
 |---|---|
 | Markdown | `&` or `<` not escaped, `javascript:` allowed, backslash escapes ignored, code span padding kept, strong rendered as em, intraword `_` emphasis, hard breaks ignored, setext levels swapped, list start ignored, table alignment swapped, short rows not padded, no lazy continuation, nested parentheses, duplicate heading ids, closing `#` kept |
-| Content | status, category, cover file, thumbnail file or unknown fields not validated, duplicate order allowed, `true` accepted as a number, wrong sort order |
-| Build and templates | base URL ignored, `h1` allowed in write-ups, inline styles kept, stale output kept, assets not copied, fingerprint ignores content, title or tags not escaped, cover alt dropped, card thumbnail ignored, wrong counters, pager links wrong |
+| Content | status, category, cover file, thumbnail file, unknown fields or unknown `[home]` settings not validated, duplicate order allowed, `true` accepted as a number, wrong sort order |
+| Build and templates | base URL ignored, `h1` allowed in write-ups, inline styles kept, stale output kept, assets not copied, fingerprint ignores content, title or tags not escaped, cover alt dropped, card thumbnail ignored, count boxes or filters shown when switched off, heading ignored, wrong counters, pager links wrong |
+| Colours | contrast check off, wrong luminance weights, dark colours ignored, hex codes not validated, `dark_mode = false` ignored |
 | Checker | broken links, anchors, missing alt, skipped heading levels, h1 count, duplicate ids or page budget ignored, relative links resolved from the wrong folder |
 
 ---
@@ -175,17 +242,17 @@ All numbers come from real runs (`make figures` regenerates the charts and
 | Measurement | Value |
 |---|---:|
 | Pages built for this site | 13 |
-| Files in the output | 56 |
-| Internal links checked | 251 |
+| Files in the output | 57 |
+| Internal links checked | 264 |
 | Build time for this site | 25 to 35 ms |
-| Build time per extra project | about 2 ms |
+| Build time per extra project | 2 to 3 ms |
 | Largest page (intrusion detection project, with all images) | 216 kB |
 | Home page (11 cards with thumbnails) | 196 kB |
 | Page weight budget enforced in CI | 350 kB |
 
 ![Build time against number of projects](docs/build_scaling.svg)
 
-Build time grows linearly with the number of projects: about 1.3 s for 640
+Build time grows linearly with the number of projects: 1 to 2 s for 640
 projects, each with the full RISC-V write-up. A portfolio will never get near
 the point where incremental builds would matter.
 
@@ -302,7 +369,7 @@ make serve
 
 ```
 python3 -m sitegen serve --out build/site --port 8000
-Built 13 pages, 56 files, 1182.3 KiB in 27 ms into build/site
+Built 13 pages, 57 files, 1183.4 KiB in 40 ms into build/site
 Serving build/site at http://localhost:8000/  (Ctrl+C to stop)
 ```
 
@@ -317,13 +384,13 @@ make check
 ```
 
 ```
-Checked 13 pages and 251 internal links
+Checked 13 pages and 264 internal links
 page                                                 weight
-404.html                                             15.2 KiB
-index.html                                           52.0 KiB
-projects/5g-core-control-panel/index.html            17.2 KiB
+404.html                                             15.8 KiB
+index.html                                          192.1 KiB
+projects/5g-core-control-panel/index.html            40.9 KiB
 ...
-projects/rv32i-pipeline-cpu/index.html               96.7 KiB
+projects/rv32i-pipeline-cpu/index.html               97.3 KiB
 ...
 
 All checks passed
@@ -343,7 +410,7 @@ make test
 ```
 ........................................................................ [ 12%]
 ...
-581 passed in 1.18s
+604 passed in 1.80s
 ```
 
 This includes 500 random differential Markdown documents. For a longer run:
@@ -372,7 +439,7 @@ md: '<' not escaped                           detected   test_data_values_are_es
 ...
 checks: relative paths resolved from root     detected   test_real_site_builds_and_passes_checks[/]
 
-Mutation score: 44 / 44 injected bugs detected
+Mutation score: 53 / 53 injected bugs detected
 ```
 
 It takes about 30 seconds. `python3 scripts/mutation_test.py --list` shows all
@@ -411,13 +478,14 @@ differential run, the mutation test and the output checks on every push, and
 runs the tests and checks again on Python 3.10, 3.11 and 3.13. On
 `main` it then deploys `build/site` to GitHub Pages. One-time setup:
 
-1. The repository must be named `j3farsale7.github.io` (a user site, served at
-   the root). For any other name, set `base_url = "/<repo-name>/"` in
-   `site.toml`.
+1. The repository is named `j3farsale7.github.io` (a user site, served at the
+   root). For any other name, set `base_url = "/<repo-name>/"` in `site.toml`.
 2. In the repository, open **Settings, Pages** and set **Source** to
    **GitHub Actions**.
-3. Push to `main`. The site is live at https://j3farsale7.github.io after the
-   workflow finishes (the "deploy" job shows the link).
+3. Push to `main`. The site is live after the workflow finishes (the "deploy"
+   job shows the link). The custom domain jaafarsaleh.dev is set under
+   **Settings, Pages, Custom domain**, and `site_url` in `site.toml` must match
+   it so that the sitemap and link previews use the right address.
 
 ---
 

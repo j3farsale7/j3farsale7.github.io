@@ -15,7 +15,7 @@ bugs.
 | Generator | about 1,600 lines of Python, standard library only |
 | Output | static HTML, CSS and a 2 kB script, no frameworks or external fonts |
 | Hosting | GitHub Pages, deployed by GitHub Actions after every check passes |
-| Tests | 581 tests plus a 3,000-document differential run in CI |
+| Tests | 604 tests plus a 3,000-document differential run in CI |
 
 ## How it works
 
@@ -41,10 +41,11 @@ bugs.
 | layer | what it checks | result |
 |---|---|---|
 | Differential Markdown test | random documents rendered by this renderer and by markdown-it-py must match exactly | 100,000 documents, 0 differences |
-| Content validation | one test per schema rule | 22 tests pass |
+| Content validation | one test per schema rule | 24 tests pass |
 | Output checker | one test per defect class, each on a page with exactly that defect | 18 tests pass |
-| End-to-end build | real site under `/` and a sub-path, escaping, determinism, fingerprints | 14 tests pass |
-| Mutation testing | 44 bugs injected one at a time across all modules | 44 / 44 detected |
+| End-to-end build | real site under `/` and a sub-path, escaping, determinism, fingerprints, home page settings | 17 tests pass |
+| Colours | defaults, WCAG contrast maths, custom colours, bad values rejected | 18 tests pass |
+| Mutation testing | 53 bugs injected one at a time across all modules | 53 / 53 detected |
 
 The random differential test found four real bugs in the renderer while it
 was being written: link targets with balanced parentheses, `javascript:`
@@ -57,7 +58,7 @@ looks like a heading underline. Each one is now covered.
 |---|---:|
 | Pages built | 13 |
 | Build time for this site | about 30 ms |
-| Build time per extra project | about 2 ms |
+| Build time per extra project | 2 to 3 ms |
 | Largest page (with all images) | 216 kB |
 | Page weight budget enforced in CI | 350 kB |
 

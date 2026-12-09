@@ -22,6 +22,8 @@ except ModuleNotFoundError:  # Python 3.10: same API from the tomli package
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .theme import Theme, load_theme
+
 STATUSES = ("complete", "in-progress", "planned")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 URL_RE = re.compile(r"^https?://[^\s]+$")
@@ -89,6 +91,10 @@ class Site:
     base_url: str
     categories: list[str]
     links: list[Link]
+    heading: str = ""
+    show_stats: bool = True
+    show_filters: bool = True
+    theme: Theme = field(default_factory=Theme)
     projects: list[Project] = field(default_factory=list)
 
     def url(self, path: str = "") -> str:
@@ -148,6 +154,17 @@ def load_site(root: Path, base_url: str | None = None) -> Site:
         categories=_get(s, "categories", list, problems, where, []),
         links=links,
     )
+    home = data.get("home", {})
+    hw = "site.toml [home]"
+    if not isinstance(home, dict):
+        problems.append(f"{where}: [home] must be a table")
+        home = {}
+    for key in sorted(set(home) - {"heading", "show_stats", "show_filters"}):
+        problems.append(f"{hw}: unknown field '{key}'")
+    site.heading = _get(home, "heading", str, problems, hw, "", required=False) or site.author
+    site.show_stats = _get(home, "show_stats", bool, problems, hw, True, required=False)
+    site.show_filters = _get(home, "show_filters", bool, problems, hw, True, required=False)
+    site.theme = load_theme(data.get("colors"), problems)
     if site.site_url and not URL_RE.match(site.site_url):
         problems.append(f"{where}: site_url must start with http:// or https://")
 

@@ -1,10 +1,23 @@
-# Site-wide settings. Projects live in content/projects/<slug>/.
+# ---------------------------------------------------------------------------
+# Site settings. This is the file to edit for anything that is not a project:
+# your name, the big title, the bio, the About text, links and categories.
+#
+# Text in "..." is one line. Text in """...""" can span many lines; a blank
+# line inside it starts a new paragraph. Lines starting with # are comments.
+# After editing, run `make serve` (or `python -m sitegen serve`) to preview.
+# Projects live in content/projects/<name>/ (see "Editing your site" in README).
+# ---------------------------------------------------------------------------
 
 [site]
+# Shown in the browser tab and in search results.
 title = "Jaafar | Engineering Projects"
+# Your name: used in the footer, the page metadata and as the default heading.
 author = "Jaafar"
+# One or two sentences under the big heading on the home page.
 tagline = "Computer, electronic and communication systems projects. Every one runs in simulation with free tools, is checked against an independent reference model, and publishes measured results."
+# Short summary that search engines and link previews show.
 description = "Portfolio of ICTE and CESE engineering projects: a pipelined RISC-V CPU, IoT, networking, software defined radio, 5G and security, each with write-ups, diagrams and results."
+# The About section at the bottom of the home page.
 about = """
 I build projects across Information and Communication Technology Engineering (ICTE) and Computer and Electronic Systems Engineering (CESE): digital design and computer architecture, embedded systems, networking, communications and the web.
 
@@ -12,12 +25,12 @@ Each project is built so anyone can reproduce it on a laptop: it runs in simulat
 
 Each project page summarises the design, the headline results and the trade-offs, and links to the full write-up and code.
 """
-# Full address of the live site, used for the sitemap and canonical links.
-site_url = "https://j3farsale7.github.io"
-# URL path the site is served under. "/" for a user site (username.github.io),
-# "/<repo>/" for a project site. "make build BASE_URL=/x/" overrides it.
+# Full address of the live site, used for the sitemap and link previews.
+site_url = "https://jaafarsaleh.dev"
+# Leave this as "/" (the site is served at the root of the address above).
 base_url = "/"
-# Display order of the filter chips. A project's category must be one of these.
+# The areas shown as filter buttons, in this order. Every project's
+# category must be one of these. Add a new area here before using it.
 categories = [
   "Digital Design and Computer Architecture",
   "Embedded Systems",
@@ -25,10 +38,49 @@ categories = [
   "Communications and SDR",
   "Networking",
   "Security",
+  "Android",
   "Electronics and PCB",
   "Web",
 ]
 
+[home]
+# The big heading at the top of the home page. Leave it out to use your name.
+heading = "Jaafar"
+# true shows the boxes with the number of projects, complete projects and
+# areas under the tagline; false hides them.
+show_stats = false
+# true shows the area buttons and the search box above the project cards.
+show_filters = true
+
+# Colours of the site, as hex codes ("#rrggbb"). Change any of them; the ones
+# you remove fall back to the defaults below. The build warns you if text
+# becomes hard to read (contrast under 4.5:1). Tip: search "color picker".
+[colors]
+accent = "#0b6e6e"           # links, buttons, the active filter, the favicon
+accent_text = "#ffffff"      # text on accent-coloured buttons
+accent_soft = "#e3f2f1"      # the tint at the top of the home page
+background = "#ffffff"       # page background
+background_soft = "#f4f6f8"  # panels, card image area, table headers
+text = "#1b1f24"             # main text
+text_muted = "#57606a"       # secondary text (summaries, labels, captions)
+border = "#d8dee4"           # lines around cards and tables
+code_background = "#f1f3f5"  # behind code snippets
+# true: follow the visitor's dark mode setting and use the colours below.
+# false: always use the light colours above.
+dark_mode = true
+
+[colors.dark]
+accent = "#3fb6b2"
+accent_text = "#0f1419"
+accent_soft = "#15302f"
+background = "#0f1419"
+background_soft = "#161c22"
+text = "#e6edf3"
+text_muted = "#9aa5b1"
+border = "#2d3640"
+code_background = "#1b2229"
+
+# Buttons under the tagline. Add or remove [[links]] blocks as you like.
 [[links]]
 label = "GitHub"
 url = "https://github.com/j3farsale7"

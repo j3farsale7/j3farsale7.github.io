@@ -27,6 +27,7 @@ from .theme import Theme, load_theme
 STATUSES = ("complete", "in-progress", "planned")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 URL_RE = re.compile(r"^https?://[^\s]+$")
+EMAIL_RE = re.compile(r"^[^@\s<>\"']+@[^@\s<>\"']+\.[A-Za-z]{2,}$")
 
 
 class ContentError(Exception):
@@ -94,6 +95,8 @@ class Site:
     heading: str = ""
     show_stats: bool = True
     show_filters: bool = True
+    contact_text: str = ""
+    emails: list[str] = field(default_factory=list)
     theme: Theme = field(default_factory=Theme)
     projects: list[Project] = field(default_factory=list)
 
@@ -165,6 +168,20 @@ def load_site(root: Path, base_url: str | None = None) -> Site:
     site.show_stats = _get(home, "show_stats", bool, problems, hw, True, required=False)
     site.show_filters = _get(home, "show_filters", bool, problems, hw, True, required=False)
     site.theme = load_theme(data.get("colors"), problems)
+    contact = data.get("contact", {})
+    cw = "site.toml [contact]"
+    if not isinstance(contact, dict):
+        problems.append(f"{where}: [contact] must be a table")
+        contact = {}
+    for key in sorted(set(contact) - {"text", "emails"}):
+        problems.append(f"{cw}: unknown field '{key}'")
+    site.contact_text = _get(contact, "text", str, problems, cw, "", required=False)
+    emails = _get(contact, "emails", list, problems, cw, [], required=False)
+    for addr in emails:
+        if not isinstance(addr, str) or not EMAIL_RE.match(addr):
+            problems.append(f"{cw}: '{addr}' is not an email address like name@example.com")
+        else:
+            site.emails.append(addr)
     if site.site_url and not URL_RE.match(site.site_url):
         problems.append(f"{where}: site_url must start with http:// or https://")
 

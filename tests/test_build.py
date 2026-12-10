@@ -163,7 +163,7 @@ order = 2
     build(factory.root, out)
     index = (out / "index.html").read_text(encoding="utf-8")
     assert "<dt>Projects</dt><dd>2</dd>" in index
-    assert "<dt>Complete</dt><dd>1</dd>" in index
+    assert "Complete" not in index
     assert "<dt>In progress</dt><dd>1</dd>" in index
     assert "<dt>Areas</dt><dd>2</dd>" in index
 
@@ -225,3 +225,47 @@ def test_real_site_has_no_stat_boxes(tmp_path):
     build(ROOT, out)
     index = (out / "index.html").read_text(encoding="utf-8")
     assert 'class="stats"' not in index
+
+
+def _append(factory, text):
+    path = factory.root / "site.toml"
+    path.write_text(path.read_text(encoding="utf-8") + "\n" + text, encoding="utf-8")
+
+
+def test_contact_section(factory, tmp_path):
+    factory.project("one")
+    _append(factory, '[contact]\ntext = "Write to me."\nemails = ["a@example.com", "b.c@example.org"]\n')
+    out = tmp_path / "out"
+    build(factory.root, out)
+    index = (out / "index.html").read_text(encoding="utf-8")
+    assert '<section id="contact"' in index
+    assert "<p>Write to me.</p>" in index
+    assert '<a href="mailto:a@example.com">a@example.com</a>' in index
+    assert '<a href="mailto:b.c@example.org">b.c@example.org</a>' in index
+    # The menu on every page links to it.
+    page = (out / "projects" / "one" / "index.html").read_text(encoding="utf-8")
+    assert '<a href="/#contact">Contact</a>' in page
+
+
+def test_no_contact_section_without_emails(factory, tmp_path):
+    factory.project("one")
+    out = tmp_path / "out"
+    build(factory.root, out)
+    index = (out / "index.html").read_text(encoding="utf-8")
+    assert 'id="contact"' not in index and "#contact" not in index
+
+
+def test_complete_projects_have_no_badge(factory, tmp_path):
+    factory.project("done", order=1)
+    d = factory.project("wip", order=2)
+    toml = (d / "project.toml").read_text(encoding="utf-8").replace('"complete"', '"in-progress"')
+    (d / "project.toml").write_text(toml, encoding="utf-8")
+    out = tmp_path / "out"
+    build(factory.root, out)
+    index = (out / "index.html").read_text(encoding="utf-8")
+    assert "status-complete" not in index and ">Complete<" not in index
+    assert index.count("status-in-progress") == 1
+    done = (out / "projects" / "done" / "index.html").read_text(encoding="utf-8")
+    wip = (out / "projects" / "wip" / "index.html").read_text(encoding="utf-8")
+    assert "status-complete" not in done and '<p class="card-meta"><time' in done
+    assert "status-in-progress" in wip

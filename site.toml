@@ -81,6 +81,16 @@ text_muted = "#8fa6c4"
 border = "#1c2e47"
 code_background = "#0b1422"
 
+# The Contact section at the bottom of the home page, also linked from the
+# menu at the top. List as many email addresses as you like; remove them all
+# (emails = []) to hide the section. "text" is an optional line above them.
+[contact]
+text = "Feel free to reach out about any of these projects, or about work and collaboration."
+emails = [
+  "j3farsale7@outlook.com",
+  "j3farsale7@gmail.com",
+]
+
 # Buttons under the tagline. Add or remove [[links]] blocks as you like.
 # [[links]]
 # label = "GitHub"

@@ -31,6 +31,7 @@ def page(site: Site, assets: Assets, *, title: str, description: str, path: str,
         "default-src 'self'; img-src 'self' data: https:; style-src 'self'; "
         "script-src 'self'; frame-src https:; base-uri 'self'; form-action 'none'"
     )
+    contact_nav = f'<li><a href="{e(site.url())}#contact">Contact</a></li>' if site.emails else ""
     nav_links = "".join(
         f'<li><a href="{e(link.url)}" rel="me noopener">{e(link.label)}</a></li>' for link in site.links
     )
@@ -63,6 +64,7 @@ def page(site: Site, assets: Assets, *, title: str, description: str, path: str,
 <ul>
 <li><a href="{e(site.url())}#projects">Projects</a></li>
 <li><a href="{e(site.url())}#about">About</a></li>
+{contact_nav}
 {nav_links}
 </ul>
 </nav>
@@ -87,7 +89,10 @@ def _year(site: Site) -> int:
 
 
 def status_badge(status: str) -> str:
-    return f'<span class="badge status-{e(status)}">{e(STATUS_LABEL[status])}</span>'
+    # Finished projects carry no badge; only unfinished ones are marked.
+    if status == "complete":
+        return ""
+    return f'<span class="badge status-{e(status)}">{e(STATUS_LABEL[status])}</span> '
 
 
 def project_card(site: Site, p: Project) -> str:
@@ -113,7 +118,7 @@ def project_card(site: Site, p: Project) -> str:
 <a class="card-link" href="{e(href)}">
 <div class="card-cover">{cover}</div>
 <div class="card-body">
-<p class="card-meta">{status_badge(p.status)} <span class="category">{e(p.category)}</span></p>
+<p class="card-meta">{status_badge(p.status)}<span class="category">{e(p.category)}</span></p>
 <h3>{e(p.title)}</h3>
 <p class="summary">{e(p.summary)}</p>
 {metrics_html}
@@ -125,7 +130,6 @@ def project_card(site: Site, p: Project) -> str:
 
 def index_body(site: Site) -> str:
     total = len(site.projects)
-    done = sum(p.status == "complete" for p in site.projects)
     active = sum(p.status == "in-progress" for p in site.projects)
     used = [c for c in site.categories if any(p.category == c for p in site.projects)]
     chips = "".join(
@@ -143,7 +147,6 @@ def index_body(site: Site) -> str:
         stats = (
             '<dl class="stats">'
             f"<div><dt>Projects</dt><dd>{total}</dd></div>"
-            f"<div><dt>Complete</dt><dd>{done}</dd></div>"
             + (f"<div><dt>In progress</dt><dd>{active}</dd></div>" if active else "")
             + f"<div><dt>Areas</dt><dd>{len(used)}</dd></div>"
             "</dl>"
@@ -180,6 +183,19 @@ def index_body(site: Site) -> str:
 <section id="about" class="wrap about">
 <h2>About</h2>
 {about}
+</section>
+{contact_section(site)}"""
+
+
+def contact_section(site: Site) -> str:
+    if not site.emails:
+        return ""
+    text = f"<p>{e(site.contact_text)}</p>" if site.contact_text else ""
+    items = "".join(f'<li><a href="mailto:{e(a)}">{e(a)}</a></li>' for a in site.emails)
+    return f"""<section id="contact" class="wrap about">
+<h2>Contact</h2>
+{text}
+<ul class="contact-list">{items}</ul>
 </section>"""
 
 
@@ -235,7 +251,7 @@ def project_body(site: Site, p: Project, writeup_html: str, toc: list[tuple[str,
     return f"""<article class="wrap project">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{e(site.url())}#projects">Projects</a> / <span>{e(p.category)}</span></nav>
 <header class="project-header">
-<p class="card-meta">{status_badge(p.status)} <time class="category" datetime="{p.date.isoformat()}">{p.date.strftime("%B %Y")}</time></p>
+<p class="card-meta">{status_badge(p.status)}<time class="category" datetime="{p.date.isoformat()}">{p.date.strftime("%B %Y")}</time></p>
 <h1>{e(p.title)}</h1>
 <p class="lead">{e(p.summary)}</p>
 <div class="actions">{"".join(buttons)}</div>

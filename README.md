@@ -16,8 +16,8 @@ inputs, and with bugs injected on purpose to prove the tests catch them.
 | **Content model** | one folder per project: `project.toml` + `writeup.md` + `assets/`; site text, layout switches and colours in `site.toml` |
 | **Markdown** | CommonMark subset plus tables, raw HTML always escaped, unsafe link schemes refused |
 | **Differential test** | **100,000** random documents, output identical to markdown-it-py (reference) |
-| **Tests** | **604** pass (unit, end-to-end, directed and 500 random Markdown cases) |
-| **Mutation score** | **53 / 53** injected bugs detected |
+| **Tests** | **609** pass (unit, end-to-end, directed and 500 random Markdown cases) |
+| **Mutation score** | **56 / 56** injected bugs detected |
 | **Output checks** | well-formed HTML, every internal link and anchor, accessibility rules, page weight budget |
 | **Build time** | about 30 ms for this site, 2 to 3 ms per extra project |
 | **Largest page** | 216 kB including all images (budget 350 kB) |
@@ -42,12 +42,12 @@ inputs, and with bugs injected on purpose to prove the tests catch them.
 ### Pages
 
 * **Home page**: heading, tagline, links, optional counts (projects,
-  complete, in progress, areas), a search box, a "Filter by area" button
-  that opens the area buttons, one card per project, and an About
-  section. The filter is progressive enhancement: without JavaScript every
+  in progress, areas), a search box, a "Filter by area" button
+  that opens the area buttons, one card per project, an About
+  section and an optional Contact section with email links. The filter is progressive enhancement: without JavaScript every
   project is listed and the bar stays hidden. A link such as
   `/?area=Networking` opens the page already filtered.
-* **Project page**: status, date, summary, links to the source and live demo,
+* **Project page**: date, an "In progress" or "Planned" badge for unfinished work, summary, links to the source and live demo,
   a grid of headline metrics, a cover diagram, a table of contents, the
   write-up, a figure gallery, an embedded demo (sandboxed iframe) and links to
   the previous and next project. Unfinished projects show a notice.
@@ -78,6 +78,7 @@ repository and make sure nobody else is listed.
 | Show or hide the count boxes, or the filter and search bar | `site.toml`, `[home]`: `show_stats`, `show_filters` |
 | Colours (light and dark) | `site.toml`, `[colors]` and `[colors.dark]` |
 | Buttons under the tagline (GitHub, LinkedIn, CV...) | `site.toml`, `[[links]]` blocks |
+| Contact section and its email addresses | `site.toml`, `[contact]` (`emails = []` hides it) |
 | The areas used to group projects | `site.toml`, `categories` |
 | A project's card and page | `content/projects/<name>/project.toml` and `writeup.md` |
 | Project order | `order` in each `project.toml` (smaller comes first) |
@@ -128,7 +129,7 @@ The fields of `project.toml`, from the RISC-V project:
 title = "RV32I 5-Stage Pipelined RISC-V CPU"
 summary = "A RISC-V CPU written from scratch in Verilog ..."
 category = "Digital Design and Computer Architecture"   # must be listed in site.toml
-status = "complete"                                     # complete, in-progress or planned
+status = "complete"                                     # complete (no badge), in-progress or planned
 date = 2026-12-05
 order = 1                                               # position on the home page, unique
 tags = ["Verilog", "RISC-V", "Icarus Verilog"]
@@ -197,11 +198,11 @@ Open http://localhost:8000/, look at your change, then press Ctrl+C. Run
 |---|---|---|
 | **Differential Markdown test** (`tests/test_markdown.py`, `tests/mdgen.py`) | Random documents built from the supported subset are rendered by `sitegen.markdown` and by markdown-it-py, the reference CommonMark implementation. The outputs must be identical after whitespace normalisation | 100,000 documents (seeds 0 to 99,999), 0 differences |
 | **Directed Markdown cases** | Escaping, unsafe links, attribute quoting, heading ids, table padding and alignment, Windows line endings | 27 tests pass |
-| **Content validation** (`tests/test_content.py`) | One test per schema rule, plus "all problems reported at once" | 24 tests pass |
+| **Content validation** (`tests/test_content.py`) | One test per schema rule, plus "all problems reported at once" | 26 tests pass |
 | **Output checker** (`tests/test_checks.py`) | One tiny site per defect class, each with exactly that defect, and one clean site that must pass | 18 tests pass |
-| **End-to-end build** (`tests/test_build.py`) | The real site under `/` and under `/portfolio/` passes every check; data values are escaped; builds are byte-identical; fingerprints change with content; stale files are removed; sitemap, TOC, pager, counters, card thumbnails and home page settings are right | 17 tests pass |
+| **End-to-end build** (`tests/test_build.py`) | The real site under `/` and under `/portfolio/` passes every check; data values are escaped; builds are byte-identical; fingerprints change with content; stale files are removed; sitemap, TOC, pager, counters, card thumbnails, home page settings, the Contact section and status badges are right | 20 tests pass |
 | **Colours** (`tests/test_theme.py`) | Defaults match the stylesheet, known WCAG contrast values, custom colours reach the page and favicon, bad colours are rejected, low contrast warns | 18 tests pass |
-| **Mutation testing** (`scripts/mutation_test.py`) | 53 realistic bugs injected one at a time into every module. The suite must fail for each | 53 / 53 detected |
+| **Mutation testing** (`scripts/mutation_test.py`) | 56 realistic bugs injected one at a time into every module. The suite must fail for each | 56 / 56 detected |
 
 ### What the random test found
 
@@ -228,8 +229,8 @@ applies one bug and runs the test suite. The working tree is never touched.
 | Area | Injected bugs (all detected) |
 |---|---|
 | Markdown | `&` or `<` not escaped, `javascript:` allowed, backslash escapes ignored, code span padding kept, strong rendered as em, intraword `_` emphasis, hard breaks ignored, setext levels swapped, list start ignored, table alignment swapped, short rows not padded, no lazy continuation, nested parentheses, duplicate heading ids, closing `#` kept |
-| Content | status, category, cover file, thumbnail file, unknown fields or unknown `[home]` settings not validated, duplicate order allowed, `true` accepted as a number, wrong sort order |
-| Build and templates | base URL ignored, `h1` allowed in write-ups, inline styles kept, stale output kept, assets not copied, fingerprint ignores content, title or tags not escaped, cover alt dropped, card thumbnail ignored, count boxes or filters shown when switched off, heading ignored, wrong counters, pager links wrong |
+| Content | status, category, cover file, thumbnail file, unknown fields or unknown `[home]` or `[contact]` settings not validated, contact emails not validated, duplicate order allowed, `true` accepted as a number, wrong sort order |
+| Build and templates | base URL ignored, `h1` allowed in write-ups, inline styles kept, stale output kept, assets not copied, fingerprint ignores content, title or tags not escaped, cover alt dropped, card thumbnail ignored, Complete badge shown, Contact missing from the menu, count boxes or filters shown when switched off, heading ignored, pager links wrong |
 | Colours | contrast check off, wrong luminance weights, dark colours ignored, hex codes not validated, `dark_mode = false` ignored |
 | Checker | broken links, anchors, missing alt, skipped heading levels, h1 count, duplicate ids or page budget ignored, relative links resolved from the wrong folder |
 
@@ -411,7 +412,7 @@ make test
 ```
 ........................................................................ [ 12%]
 ...
-604 passed in 1.80s
+609 passed in 1.53s
 ```
 
 This includes 500 random differential Markdown documents. For a longer run:
@@ -440,7 +441,7 @@ md: '<' not escaped                           detected   test_data_values_are_es
 ...
 checks: relative paths resolved from root     detected   test_real_site_builds_and_passes_checks[/]
 
-Mutation score: 53 / 53 injected bugs detected
+Mutation score: 56 / 56 injected bugs detected
 ```
 
 It takes about 30 seconds. `python3 scripts/mutation_test.py --list` shows all

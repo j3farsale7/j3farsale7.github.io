@@ -152,3 +152,23 @@ def test_home_unknown_field(factory):
 
 def test_home_wrong_type(factory):
     assert "field 'show_stats' must be bool" in _home(factory, 'show_stats = "no"\n')
+
+
+def _site_problems(factory, extra):
+    factory.project("one")
+    path = factory.root / "site.toml"
+    path.write_text(path.read_text(encoding="utf-8") + "\n" + extra, encoding="utf-8")
+    with pytest.raises(ContentError) as err:
+        load_site(factory.root)
+    return "\n".join(err.value.problems)
+
+
+def test_contact_email_validated(factory):
+    text = _site_problems(factory, '[contact]\nemails = ["good@example.com", "not-an-email", "a b@x.com"]\n')
+    assert "'not-an-email' is not an email address" in text
+    assert "'a b@x.com' is not an email address" in text
+    assert "good@example.com" not in text
+
+
+def test_contact_unknown_field(factory):
+    assert "[contact]: unknown field 'phone'" in _site_problems(factory, '[contact]\nphone = "123"\n')

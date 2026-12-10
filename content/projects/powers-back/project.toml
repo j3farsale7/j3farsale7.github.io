@@ -1,0 +1,26 @@
+title = "Power's Back: Power Outage Alarm for Android"
+summary = "An Android alarm that wakes you up when the grid power comes back. It watches the charging port, filters out flickers, rings through silent mode and can wake every phone in the house over Wi-Fi. In English and Arabic."
+category = "Android"
+status = "complete"
+date = 2026-12-09
+order = 12
+tags = ["Kotlin", "Jetpack Compose", "Android", "Foreground service", "Cloudflare Workers", "Arabic and English"]
+repo = "https://github.com/j3farsale7/Power_s-Back"
+cover = "assets/architecture.svg"
+cover_alt = "Architecture of Power's Back: the charging port feeds a monitor state machine and a flicker filter, which ring the alarm, log the outage and tell other phones on the same Wi-Fi"
+
+[[metrics]]
+label = "Works on"
+value = "Android 6.0 and newer"
+
+[[metrics]]
+label = "Flicker protection"
+value = "2 min confirmation by default"
+
+[[metrics]]
+label = "Languages"
+value = "English and Arabic"
+
+[[metrics]]
+label = "Internet needed"
+value = "No (stats are optional)"

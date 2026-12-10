@@ -1,0 +1,23 @@
+title = "Solar Panel Protection System"
+summary = "A Raspberry Pi system that protects solar panels from theft and overheating: an infrared sensor locks the cover when someone comes close, light sensors cover the panels in harsh sun, and an LCD and a button give manual control."
+category = "Embedded Systems"
+status = "complete"
+date = 2024-06-01
+order = 17
+tags = ["Raspberry Pi", "Python", "Proteus", "Sensors", "DC motors"]
+repo = "https://github.com/j3farsale7/Solar-Panel-Protection-System"
+cover = "assets/screenshot.webp"
+cover_alt = "Proteus schematic: Raspberry Pi 3 with a GrovePi hat, an L298 motor driver with two DC motors, a servo hat, two luminance sensors, an infrared proximity sensor, a button and an LCD"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "Theft detection range"
+value = "about 80 cm"
+
+[[metrics]]
+label = "Auto cover above"
+value = "900 lux"
+
+[[metrics]]
+label = "Controller"
+value = "Raspberry Pi 3"

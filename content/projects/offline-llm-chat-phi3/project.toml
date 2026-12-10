@@ -1,0 +1,27 @@
+title = "Offline Mini LLM Chat App (Phi-3 ONNX)"
+summary = "A desktop chat app that runs Microsoft's Phi-3 mini language model locally on a laptop CPU with ONNX Runtime, with no API. It can search the web, chunk long pages and summarise them to fit the 4K token context."
+category = "Machine Learning and AI"
+status = "complete"
+date = 2025-06-07
+order = 14
+tags = ["Python", "Phi-3", "ONNX Runtime GenAI", "Playwright", "Tkinter", "LLM"]
+repo = "https://github.com/j3farsale7/Offline-Mini-LLM-Chat-App-Phi-3-ONNX"
+cover = "assets/screenshot.webp"
+cover_alt = "The chat window with a deep web search summary and the assistant's answer, above the message box and the Search Web and Deep Search buttons"
+thumbnail = "assets/thumbnail.webp"
+
+[[metrics]]
+label = "Model"
+value = "Phi-3 mini 4K, int4, CPU"
+
+[[metrics]]
+label = "Runs on"
+value = "Core i3-1215U, 8 GB RAM"
+
+[[metrics]]
+label = "Cloud APIs"
+value = "None"
+
+[[metrics]]
+label = "Versions to get here"
+value = "3 (GGUF, Transformers, ONNX)"

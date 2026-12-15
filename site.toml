@@ -10,7 +10,7 @@
 
 [site]
 # Shown in the browser tab and in search results.
-title = "Jaafar | Engineering Projects"
+title = "Jaafar | Projects"
 # Your name: used in the footer, the page metadata and as the default heading.
 author = "Jaafar"
 # One or two sentences under the big heading on the home page.
@@ -46,7 +46,7 @@ categories = [
 
 [home]
 # The big heading at the top of the home page. Leave it out to use your name.
-heading = "Jaafar"
+heading = "Jaafar Saleh"
 # true shows the boxes with the number of projects, complete projects and
 # areas under the tagline; false hides them.
 show_stats = false

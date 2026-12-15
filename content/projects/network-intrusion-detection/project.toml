@@ -1,5 +1,5 @@
 title = "Network Intrusion Detection"
-summary = "A random forest written from scratch in NumPy, checked node by node against scikit-learn, trained on NSL-KDD and streaming its verdicts to a live dashboard."
+summary = "How well would a model spot suspicious traffic it hadn’t seen before? I built a random forest from scratch and made a dashboard to watch its decisions as I replayed test traffic."
 category = "Security"
 status = "complete"
 date = 2026-12-06

@@ -1,3 +1,9 @@
+## The question behind it
+
+I wanted to understand what a random forest actually learns when it looks for suspicious network traffic. I wrote my own in NumPy and checked its trees against scikit-learn. Then I replayed traffic from a public dataset through the model and built a dashboard to watch its decisions one flow at a time.
+
+The part that made me stop and look closer was how much the results changed on unfamiliar traffic. The detector caught almost all attacks in the held-out split of the training dataset, but it missed many more on the separate test set, which included attack types it had never seen. The dashboard let me adjust the alert threshold and see the trade-off between missed detections and false alarms.
+
 ## Overview
 
 A machine learning intrusion detection system for network traffic, trained on the

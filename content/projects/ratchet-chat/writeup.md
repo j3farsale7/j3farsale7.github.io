@@ -1,3 +1,7 @@
+## Why I built it
+
+I wanted to get more comfortable with encryption, so I built a little chat app in the browser as a hobby project. I was curious about what happens between typing a message and someone else reading it. The inspector gave me a way to watch the encryption state change and see the encrypted data the relay passes along. It was a hands-on way to explore one of the questions I think about when building for the web: who can read the data as it moves through the system?
+
 ## Overview
 
 End-to-end encrypted chat in the browser, built from the protocol up.

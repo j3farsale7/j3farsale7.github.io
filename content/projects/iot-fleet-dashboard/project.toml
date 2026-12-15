@@ -1,5 +1,5 @@
 title = "IoT Fleet Dashboard"
-summary = "An IoT system built from the firmware up: ESP32 nodes in Wokwi and thousands of simulated nodes, a C MQTT client, an MQTT broker, a backend with alerts and a live dashboard that sends commands back."
+summary = "If I had a thousand sensors, how would I know which ones needed my attention? I built a dashboard that shows live readings, flags devices that go quiet, and lets me send commands back."
 category = "Embedded Systems"
 status = "complete"
 date = 2026-12-06

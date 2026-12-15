@@ -1,5 +1,5 @@
 title = "RV32I 5-Stage Pipelined RISC-V CPU"
-summary = "A RISC-V CPU written from scratch in Verilog with forwarding, a load-use interlock and a BTB branch predictor, checked instruction by instruction against an independent Python model."
+summary = "I gave myself some homework to get better at Verilog: build a RISC-V CPU from scratch. Then I ran programs on it in simulation and checked the results instruction by instruction against a separate Python model."
 category = "Digital Design and Computer Architecture"
 status = "complete"
 date = 2026-12-05

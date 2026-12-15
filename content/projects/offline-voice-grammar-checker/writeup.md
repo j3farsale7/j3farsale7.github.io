@@ -4,7 +4,9 @@ A fully offline desktop app that converts voice to text and checks the grammar. 
 
 ## Why I built it
 
-I live in an area with unstable internet, so I wanted to learn how to work with an audio model and build something useful that does not depend on online services. The long-term goal is to build my own models and share them freely, for example through Telegram bots.
+I wondered what it would be like to practice with a conversation partner that could catch my mistakes as I spoke. A full conversation tool was beyond the resources I had, so I started with one part I could build: record a sentence, turn it into text, and check the grammar. With unreliable internet, I wanted that whole sequence to work offline.
+
+I used the existing Vosk speech recognition model and LanguageTool for grammar checking. The project gave me practice wiring those tools together in Python and building a desktop interface with Tkinter.
 
 ## Features
 

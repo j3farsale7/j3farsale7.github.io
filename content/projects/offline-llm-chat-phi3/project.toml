@@ -1,5 +1,5 @@
 title = "Offline Mini LLM Chat App (Phi-3 ONNX)"
-summary = "A desktop chat app that runs Microsoft's Phi-3 mini language model locally on a laptop CPU with ONNX Runtime, with no API. It can search the web, chunk long pages and summarise them to fit the 4K token context."
+summary = "Could I run a language model on my own laptop? I got Phi-3 Mini running in a desktop chat app, so I could talk to it offline and learn how to use a local model in future projects."
 category = "Machine Learning and AI"
 status = "complete"
 date = 2025-06-07

@@ -1,3 +1,9 @@
+## Why I built it
+
+I wanted to get comfortable with Proteus so I could try out a design before building it. Back home, I’d thought about what happens when somebody fires into the air and a bullet lands on a rooftop solar panel. That got me thinking about a cover that could close over the panels. In Proteus I focused on how the cover moves and locks, using bright light as a stand-in for hot conditions.
+
+The fun part was writing the Python for the Raspberry Pi. I gave myself a harder problem by adding a proximity sensor to trigger the lock if someone came close and a button to operate the cover manually. That gave me practice deciding what the system should do when the sensors and the button ask for different things.
+
 ## Overview
 
 A hardware system, built around a **Raspberry Pi 3**, that protects solar panels. It detects possible theft with an infrared proximity sensor, protects the panels from overheating using light sensors, covers and uncovers them with DC motors, and shows what it is doing on an LCD. A push button gives manual control. It was simulated in Proteus and developed at Tartous University, supervised by Eng. Ali Rustom.

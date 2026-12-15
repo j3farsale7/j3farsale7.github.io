@@ -1,5 +1,5 @@
 title = "Solar Panel Protection System"
-summary = "A Raspberry Pi system that protects solar panels from theft and overheating: an infrared sensor locks the cover when someone comes close, light sensors cover the panels in harsh sun, and an LCD and a button give manual control."
+summary = "What if a solar panel could cover itself? I wanted to learn Proteus, so I used it to simulate a protective cover and wrote the Python code that controls it on a Raspberry Pi."
 category = "Embedded Systems"
 status = "complete"
 date = 2024-06-01

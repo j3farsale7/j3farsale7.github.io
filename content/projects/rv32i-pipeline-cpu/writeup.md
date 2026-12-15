@@ -1,3 +1,7 @@
+## Why I built it
+
+I wanted to get better at Verilog by using it to describe the hardware inside a processor. So I gave myself some homework: build a RISC-V core from scratch and see if it could run real programs in simulation. I compared its results with a separate Python model and measured how much a branch predictor helped. I also introduced bugs on purpose to see what my tests would catch.
+
 ## Overview
 
 A RISC-V CPU core written from scratch in Verilog. It implements the full

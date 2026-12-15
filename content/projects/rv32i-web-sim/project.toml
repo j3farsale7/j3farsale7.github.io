@@ -1,5 +1,5 @@
 title = "RISC-V Pipeline Simulator in the Browser"
-summary = "The Verilog RTL of the RV32I pipeline compiled to WebAssembly: write assembly in a web page and watch every stage, forward and stall cycle by cycle, checked live against a reference model."
+summary = "I learned about CPU pipelines in college and wanted to see one run for myself. I brought my RISC-V core into the browser so you can write assembly and watch it execute one clock cycle at a time."
 category = "Digital Design and Computer Architecture"
 status = "complete"
 date = 2026-12-06

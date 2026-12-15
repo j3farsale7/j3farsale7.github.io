@@ -4,7 +4,7 @@ A local chat app built around Microsoft's [Phi-3-mini-4k-instruct-onnx](https://
 
 ## Why I built it
 
-I did not want to rely on ready-made LLM tools such as Ollama. I wanted to feel the model running, fail at packaging it, and fix it piece by piece.
+I really wanted to see if my laptop could run a language model. I wanted to figure out how to load it, get it responding at a usable speed, and package it inside an app I could run offline. It took a few attempts before I got Phi-3 Mini working on the CPU. Once I had it running, I had a way to bring a local model into future projects that would otherwise need a cloud service.
 
 | Version | Approach | Result |
 |---|---|---|

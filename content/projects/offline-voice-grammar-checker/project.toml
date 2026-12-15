@@ -1,5 +1,5 @@
 title = "Offline Voice-to-Text and Grammar Checker"
-summary = "A desktop app that turns speech into text with the Vosk speech recognition model and corrects its grammar, all without an internet connection. Record with a walkie-talkie button, load an audio file or type."
+summary = "What if I could practice speaking and get help catching my mistakes, even offline? I built a first step: a desktop app that takes what I say, turns it into text, and checks the grammar."
 category = "Machine Learning and AI"
 status = "complete"
 date = 2025-05-30

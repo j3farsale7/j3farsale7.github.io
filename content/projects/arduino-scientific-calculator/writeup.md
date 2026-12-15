@@ -1,3 +1,9 @@
+## Why I built it
+
+I'd always wondered how a calculator connects so many keys to a small board. I learned how a keypad matrix works and made my own six-by-six layout. Each key sits where a row and a column meet, so 36 keys only need 12 pins.
+
+Then I wanted to understand what happens after a key press. I wrote the logic that reads an expression, handles the Shift and Alpha keys, and picks the calculation to run. I used Arduino libraries for the keypad and display and the standard math library for math routines. Putting those pieces together myself helped me understand how a calculator goes from a button press to an answer. I tried it first in Proteus and then on a real Arduino Uno.
+
 ## Overview
 
 A scientific calculator built on the **Arduino Uno** with a **6x6 keypad**, a **16x2 LCD** and its own input parsing. I designed and simulated it in **Proteus**, then built and tested it on real hardware. It was a learning project in electronics and embedded C++.

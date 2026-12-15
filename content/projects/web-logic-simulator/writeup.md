@@ -1,3 +1,7 @@
+## Why I built it
+
+I wanted to use the web skills I’d taught myself to explore something I’d studied in college. With digital logic, that meant building a tool where I could wire up gates, change an input and see what happens over time. Once I had the circuit running in the browser, I could export it as Verilog and check whether Icarus Verilog agreed with the simulator I’d written.
+
 ## Overview
 
 A digital logic simulator that runs in the browser. You draw a circuit with gates, flip-flops, tri-state buffers and your own subcircuits, and it simulates with real gate delays: four-valued logic (0, 1, x, z), inertial delays that filter short pulses, glitches, oscillation and bus conflicts. You can watch the waveforms live, get a truth table or the critical path, and export the design as structural Verilog with a testbench.

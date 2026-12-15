@@ -1,5 +1,5 @@
 title = "Network Monitoring Platform"
-summary = "SNMP and NetFlow monitoring built from the protocol level up: polling, traps, flow records, topology discovery, alerts and a live dashboard, tested on a simulator and a Mininet lab with real net-snmp."
+summary = "I wanted to practice building a live web dashboard with something from my ICT studies. So I built one that maps a network, shows where traffic is flowing, and catches brief outages."
 category = "Networking"
 status = "complete"
 date = 2026-12-06

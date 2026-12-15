@@ -1,5 +1,5 @@
 title = "This Portfolio Site"
-summary = "A static site generator written from scratch in Python with its own Markdown renderer, verified against a reference implementation and deployed to GitHub Pages by CI."
+summary = "I wanted to learn how GitHub Pages works, so I used it to publish this portfolio. I wrote a small Python generator that turns each project folder into a page."
 category = "Web"
 status = "complete"
 date = 2026-12-05

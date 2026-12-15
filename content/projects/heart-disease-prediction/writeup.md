@@ -1,3 +1,7 @@
+## Why I chose it
+
+When it was time to pick a graduation project, I wanted to get hands-on with machine learning and try it on a problem that could matter in a hospital. We had access to ECG recordings through the MIT-BIH database, so I proposed a project we could actually train and test. I wanted to work through the whole process myself, from finding the features in a heartbeat to training the models and checking the results. Our project focused on comparing four classifiers on three heartbeat patterns.
+
 ## Overview
 
 My graduation project (academic year 2023 to 2024) at Tartous University, Faculty of Information and Communication Technology Engineering, made with Mohammad Hassan Asaad and Batoul Mohammad Ibrahim and supervised by Prof. Dr. Suzy Saleh.

@@ -1,3 +1,9 @@
+## Why I built it
+
+I wanted to try something new on the web and put what I’d learned about networking in my ICT studies to use. A live dashboard let me do both. One question I wanted to explore was what happens if a link goes down and comes back between two checks. Could I still catch the interruption and show where it happened?
+
+I built the collector and dashboard from the protocol level up. SNMP lets the platform ask routers for their counters and receive alerts when a link changes. NetFlow records show where traffic is going. In one simulator test, router alerts caught all ten one-second outages. Checking every five seconds caught two. I also ran the platform in a Mininet lab with real monitoring software to see how it behaved outside the simulator.
+
 ## Overview
 
 A small network monitoring system in the spirit of Zabbix or LibreNMS, built

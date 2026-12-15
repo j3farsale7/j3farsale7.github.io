@@ -1,5 +1,5 @@
 title = "Predicting Heart Disease Using Machine Learning"
-summary = "Graduation project: classifying heart conditions from ECG signals. Features are taken from the P, Q, R, S and T waves, and four classifiers are compared. Random Forest was kept, with about 86% test accuracy on three classes."
+summary = "Could a model learn to tell different heartbeat patterns apart? I proposed that question for our graduation project. My teammates and I used ECG recordings to train and compare four models."
 category = "Machine Learning and AI"
 status = "complete"
 date = 2024-06-30

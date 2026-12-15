@@ -1,3 +1,9 @@
+## The question behind it
+
+If I had a thousand sensors, I’d want to open one page and see which ones needed my attention. Is a room getting hotter? Is a battery running low? Did a sensor go quiet because nothing changed, or because it went offline? I built a dashboard that brings those answers together and lets me send a command to an individual device.
+
+I built the whole path so I could see what happens between a sensor reading and an update on screen. I started with the firmware, wrote the MQTT client and broker that pass messages between devices and the backend, and built the dashboard on top. I ran the same firmware in a simulated ESP32 and across a simulated fleet of a thousand nodes.
+
 ## Overview
 
 A complete IoT monitoring system, built from the firmware up and run entirely in simulation. Sensor nodes

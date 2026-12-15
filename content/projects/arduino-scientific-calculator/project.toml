@@ -1,5 +1,5 @@
 title = "Arduino Scientific Calculator"
-summary = "A scientific calculator on an Arduino Uno with a 6x6 keypad and a 16x2 LCD: trigonometry, logarithms, powers, factorials, two memories and Shift and Alpha modes. Simulated in Proteus, then built on real hardware."
+summary = "How do you connect 36 keys to an Arduino Uno? I wired them in a grid using just 12 pins, then built the logic that turns those key presses into calculations."
 category = "Embedded Systems"
 status = "complete"
 date = 2025-04-28

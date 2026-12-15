@@ -1,5 +1,5 @@
 title = "RatchetChat: End-to-End Encrypted Chat"
-summary = "End-to-end encrypted chat in the browser with X3DH key agreement and the Double Ratchet on WebCrypto, a from-scratch WebSocket relay that only sees ciphertext, and zero npm dependencies."
+summary = "I wanted to see what happens when you send an encrypted message. So I built a browser chat and added a way to inspect what the server sees as it passes messages between two people."
 category = "Security"
 status = "complete"
 date = 2026-12-06

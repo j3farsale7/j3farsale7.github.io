@@ -1,3 +1,7 @@
+## Why I built it
+
+I wanted to train a model from scratch and see whether it could run on my own device. Hand photos seemed manageable. I could isolate the hand in each image and give a small model one job, recognizing fingerspelled letters. I trained it in Google Colab and ran the classifier locally. It was fun to see the predictions turn into text and then hear Google’s text-to-speech service read the result aloud, even if that last step took a little while.
+
 ## Overview
 
 A deep learning system that recognises **American Sign Language (ASL) fingerspelling** and converts it into text and speech. A convolutional neural network classifies hand photos into the letters A to Z and a space character, and the resulting text is spoken with text-to-speech. I built it on my own at Tartous University, Faculty of Information and Communication Engineering (2023 to 2024).

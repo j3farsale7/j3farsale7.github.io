@@ -1,3 +1,7 @@
+## Why I built it
+
+I studied CPU pipelines in Computer Electronic Systems Engineering, and I wanted more hands-on experience with what we'd learned in class. As I got deeper into web development, I wondered if I could use it to explore something from my own field. I took the RISC-V core I'd built in Verilog and brought it into the browser so I could write a program, step through it, and see what was happening in each stage.
+
 ## Overview
 
 Write RISC-V assembly in a web page and watch a 5-stage pipelined RV32I CPU execute it one clock cycle at a time. The CPU is not a JavaScript model: it is the Verilog RTL of my [rv32i-pipeline-cpu](https://github.com/j3farsale7/rv32i-pipeline-cpu) project, translated to C++ by Verilator and compiled to WebAssembly with Emscripten. An independent instruction-set simulator runs next to it and checks every instruction the hardware retires.

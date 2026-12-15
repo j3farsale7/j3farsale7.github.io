@@ -6,6 +6,8 @@ date = 2026-12-09
 order = 2
 tags = ["Kotlin", "Jetpack Compose", "Android Telecom", "Hilt", "Room", "Accessibility", "Arabic and English"]
 repo = "https://github.com/j3farsale7/Elderly-Dialer"
+download = "https://github.com/j3farsale7/Elderly-Dialer/releases/latest/download/app-release.apk"
+website = "https://elderlydialer.jaafarsaleh.dev"
 cover = "assets/architecture.svg"
 cover_alt = "Architecture of Elderly Dialer: faces grid, dial pad and add-contact screens on a Compose UI, backed by the phone's contacts and the Android Telecom call handling"
 

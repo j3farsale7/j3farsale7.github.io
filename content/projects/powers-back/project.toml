@@ -6,6 +6,8 @@ date = 2026-12-09
 order = 3
 tags = ["Kotlin", "Jetpack Compose", "Android", "Foreground service", "Cloudflare Workers", "Arabic and English"]
 repo = "https://github.com/j3farsale7/Power_s-Back"
+download = "https://github.com/j3farsale7/Power_s-Back/releases/latest/download/app-release.apk"
+website = "https://powersback.jaafarsaleh.dev"
 cover = "assets/architecture.svg"
 cover_alt = "Architecture of Power's Back: the charging port feeds a monitor state machine and a flicker filter, which ring the alarm, log the outage and tell other phones on the same Wi-Fi"
 

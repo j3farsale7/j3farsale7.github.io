@@ -69,6 +69,7 @@ class Project:
     writeup: str
     folder: Path
     website: str = ""
+    download: str = ""
 
     @property
     def assets(self) -> list[Path]:
@@ -231,7 +232,7 @@ def load_project(d: Path, site: Site, problems: list[str]) -> Project | None:
 
     known = {
         "title", "summary", "category", "status", "date", "tags", "repo", "demo",
-        "cover", "cover_alt", "thumbnail", "order", "metrics", "figures", "website",
+        "cover", "cover_alt", "thumbnail", "order", "metrics", "figures", "website", "download",
     }
     for key in sorted(set(data) - known):
         problems.append(f"{w}: unknown field '{key}'")
@@ -245,6 +246,7 @@ def load_project(d: Path, site: Site, problems: list[str]) -> Project | None:
     repo = _get(data, "repo", str, problems, w, "", required=False)
     demo = _get(data, "demo", str, problems, w, "", required=False)
     website = _get(data, "website", str, problems, w, "", required=False)
+    download = _get(data, "download", str, problems, w, "", required=False)
     cover = _get(data, "cover", str, problems, w, "", required=False)
     cover_alt = _get(data, "cover_alt", str, problems, w, "", required=False)
     thumbnail = _get(data, "thumbnail", str, problems, w, "", required=False)
@@ -261,7 +263,7 @@ def load_project(d: Path, site: Site, problems: list[str]) -> Project | None:
     if not all(isinstance(t, str) for t in tags):
         problems.append(f"{w}: tags must be a list of strings")
         tags = []
-    for key, value in (("repo", repo), ("demo", demo), ("website", website)):
+    for key, value in (("repo", repo), ("demo", demo), ("website", website), ("download", download)):
         if value and not URL_RE.match(value):
             problems.append(f"{w}: {key} '{value}' must start with http:// or https://")
     if cover:
@@ -307,4 +309,5 @@ def load_project(d: Path, site: Site, problems: list[str]) -> Project | None:
         slug=slug, title=title, summary=summary, category=category, status=status,
         date=date, tags=tags, repo=repo, demo=demo, cover=cover, cover_alt=cover_alt, thumbnail=thumbnail,
         order=order, metrics=metrics, figures=figures, writeup=writeup, folder=d, website=website,
+        download=download,
     )

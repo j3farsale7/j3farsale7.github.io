@@ -204,6 +204,8 @@ def project_body(site: Site, p: Project, writeup_html: str, toc: list[tuple[str,
     buttons = []
     if p.repo:
         buttons.append(f'<a class="button primary" href="{e(p.repo)}" rel="noopener">Source code</a>')
+    if p.download:
+        buttons.append(f'<a class="button" href="{e(p.download)}" rel="noopener">Download APK</a>')
     if p.demo:
         buttons.append(f'<a class="button" href="{e(p.demo)}" rel="noopener">Live demo</a>')
     if p.website:

@@ -6,4 +6,6 @@ date = 2026-12-15
 order = 1
 tags = ["Next.js", "React", "TypeScript", "MongoDB", "Puppeteer"]
 repo = "https://github.com/j3farsale7/MyCV-dot-world"
+cover = "assets/architecture.svg"
+cover_alt = "Text and date fields form rows. Rows form blocks, blocks form sections, and sections form the résumé."
 website = "https://mycv.world/"

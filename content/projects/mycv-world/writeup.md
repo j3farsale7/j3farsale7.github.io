@@ -1,0 +1,7 @@
+## Building a résumé
+
+MyCV starts with examples organized by role. Users can search by profession or skill, open a template, and edit its sections with their own experience. The editor lets them rearrange sections as they lay out the résumé.
+
+## Saving, exporting and sharing
+
+Guest users can edit a template and download it in PDF or Word format. An account lets users save their work and choose whether to publish a résumé at a shareable URL.

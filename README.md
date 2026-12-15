@@ -135,6 +135,7 @@ order = 1                                               # position on the home p
 tags = ["Verilog", "RISC-V", "Icarus Verilog"]
 repo = "https://github.com/j3farsale7/rv32i-pipeline-cpu"
 demo = ""                                               # optional URL, embedded on the page
+# website = "https://example.com/"                      # optional link to a live website
 cover = "assets/architecture.svg"                       # shown on the project page
 cover_alt = "Block diagram of the five pipeline stages ..."
 # thumbnail = "assets/thumbnail.webp"                   # optional smaller image for the home page card

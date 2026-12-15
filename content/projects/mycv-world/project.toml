@@ -1,0 +1,9 @@
+title = "MyCV.world"
+summary = "A free web app for building a résumé from a role-specific template, exporting it as PDF or Word, and sharing it online."
+category = "Web"
+status = "complete"
+date = 2026-12-15
+order = 1
+tags = ["Next.js", "React", "TypeScript", "MongoDB", "Puppeteer"]
+repo = "https://github.com/j3farsale7/MyCV-dot-world"
+website = "https://mycv.world/"

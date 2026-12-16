@@ -2,13 +2,15 @@
 
 **Elderly Dialer** (Arabic: هاتف المسنين) is an Android phone app for elderly people, including those who cannot read. Contacts appear as large photo cards: tap a face to call. Adding a new person takes a photo, a name, a number and one Save button.
 
-App page with downloads: [elderlydialer.jaafarsaleh.dev](https://elderlydialer.jaafarsaleh.dev)
-
 ## Why I built it
 
-I built it for my grandmother, who does not read. Standard phone apps assume the user can read: contacts are a list of small names, buttons are labelled with words, and one wrong tap opens a menu she cannot get out of. The same problems hit anyone who cannot see well. I could not find an app on Google Play that was this simple, so I made one.
+My grandmother wanted a simple way to call people on her phone. She doesn’t read, and she figured there must already be an app that let her make a call without navigating a list of names and menus. I looked on Google Play and couldn’t find one simple enough for her, so I made it myself.
 
-Every design choice follows from that: big faces instead of names, few words, fixed colours, and settings tucked away for the family.
+I kept coming back to one question: what does she need to do to make a call? She knows the person’s face, so she can tap their photo and call them. I kept the photos large, used consistent colours, and tucked the settings away for the family.
+
+## How I got it to users
+
+I took the project from an idea for my grandmother all the way to a public release. I built the Android app and its website, published the APK on GitHub, and made a video for the site that shows how to call someone by tapping their photo. I ran into regional publishing restrictions when I looked into Google Play, so I made the app available as a direct download.
 
 ## Features
 

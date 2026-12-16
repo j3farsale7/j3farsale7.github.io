@@ -4,11 +4,15 @@
 
 Leave the phone plugged into a wall socket, press the big red button and go to sleep. When the power returns, the phone starts charging and the app rings. A confirmation delay makes sure a short flicker does not wake you for nothing.
 
-App page with downloads: [powersback.jaafarsaleh.dev](https://powersback.jaafarsaleh.dev)
-
 ## Why I built it
 
-Where I live, the power runs in cycles: a few hours off, then a short window on, often in the middle of the night. If you sleep through that window, the phone stays empty, the washing stays dirty and the water stays cold. I went through this myself, and I wanted a simple way for anyone to stop missing the hours when the power is on.
+Where I live, the power can be off for hours and come back for a short window in the middle of the night. My laptop battery died during an outage, and I realised what I needed was an alarm for when the power came back.
+
+I built Power’s Back around a signal the phone already gets. If I leave it plugged in, it starts charging as soon as the electricity returns. The app uses that moment to wake me up so I can make use of the time the power is on.
+
+## How I got it to users
+
+I wanted to handle the whole release myself. I built the Android app and its website, published the APK on GitHub, and made a video for the site to show how the alarm works when the power comes back. I ran into regional publishing restrictions when I looked into Google Play, so I gave people a direct way to download the app.
 
 ## How it works
 
